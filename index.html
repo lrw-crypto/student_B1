@@ -222,11 +222,11 @@ dialog::backdrop{background:#162c246e}
 .hero-steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0;padding:0}
 .hero-steps li{display:flex;align-items:center;gap:7px;background:#ffffff14;border:1px solid #ffffff2b;border-radius:999px;padding:5px 13px 5px 6px;font-size:13.5px;font-weight:650;color:#f1f6ec}
 .hero-steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--lime);color:#1b3a2b;font-size:12px}
-.steps{grid-template-columns:repeat(6,minmax(0,1fr))}
-.step{padding:12px 11px;gap:9px}
-.step-count{width:30px;height:30px}
-.step strong{font-size:14px}
-.step small{font-size:11px}
+.steps{grid-template-columns:repeat(9,minmax(0,1fr))}
+.step{padding:11px 8px;gap:7px}
+.step-count{width:28px;height:28px;font-size:12.5px}
+.step strong{font-size:13.5px;white-space:nowrap}
+.step small{font-size:10.5px}
 .ref-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff8e8;border:1px solid #f0dfb5;border-radius:9px;padding:8px 12px;margin:-6px 0 16px;font-size:13px;color:#6b4d16}
 .ref-bar svg{color:#a86e10}
 .ref-bar select{width:auto;max-width:100%;min-height:34px;padding:5px 30px 5px 9px;font-size:13px;background-color:#fff}
@@ -322,11 +322,40 @@ mark.gap{background:#fff0b3;color:#755600;border-radius:4px;padding:0 4px;font-s
 .report .ph{display:grid;place-items:center;height:110px;border:1.5px dashed #bccbbd;border-radius:8px;color:var(--muted);font-size:13px;margin:6px 0}
 .report .gap-stamp{background:#fff6d6;color:#6d5300}
 @media(max-width:1100px){.five-parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:950px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step:nth-child(4){border-left:0}.step:nth-child(n+4){border-top:1px solid var(--line)}.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1180px){.step small{display:none}}
+@media(max-width:950px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.step:nth-child(3n+1){border-left:0}.step:nth-child(n+4){border-top:1px solid var(--line)}.five{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:690px){.step small{display:none}.step{padding:10px 8px;gap:6px}.step strong{font-size:13px}.step-count{width:26px;height:26px;font-size:12px}.q{padding:13px}.q-head h3{font-size:16px}.chip{font-size:14px;padding:6px 12px;min-height:38px}.two-col,.title-fill{grid-template-columns:minmax(0,1fr)}.two-col .short+.short,.title-fill .short+.short{margin-top:12px}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five-parts,.mistakes{grid-template-columns:minmax(0,1fr)}.hero-steps li{font-size:12.5px}}
 @media print{:root,body{background:#fff!important}.report .abstract{background:none;border-left:3px solid #3b8258}.report .gap-stamp{display:block}}
 .short-row textarea.short-area{flex:1;min-width:0;min-height:44px;font-size:15px;resize:none;field-sizing:content;line-height:1.55}
 .short-row{align-items:flex-start}.short-row .count{padding-top:11px}.short-row .prefix{padding-top:10px}
+
+/* 完成度：學習循環 */
+.stage-list li{font-size:12.5px}
+.stage-list li.core .part-link{font-weight:800}
+.stage-note{font-size:11.5px;color:var(--muted);margin-top:9px;display:flex;gap:6px;align-items:flex-start}
+.core-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#266747;margin-top:5px}
+.completion{background:#fbfcfa}
+.completion-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.completion-head h3{font-size:18px;white-space:nowrap}
+.completion-head .progress{margin:0;flex:1;height:8px}
+.chain-label{font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.chain li{position:relative}
+.chain li+li::before{content:"";position:absolute;left:-17px;top:50%;width:12px;height:12px;border-top:2px solid #8db497;border-right:2px solid #8db497;transform:translateY(-50%) rotate(45deg)}
+.chain-item{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1.5px solid #ead9ae;background:#fffaf0;border-radius:10px;padding:10px;line-height:1.35}
+.chain-item.ok{border-color:#b9d5bc;background:#f0f7ee}
+.chain-item strong{font-size:14.5px}
+.chain-item small{font-size:11.5px;color:var(--muted)}
+.chain-item .five-num{background:#e8c46e;color:#4a3405}
+.chain-item.ok .five-num{background:#2f7650;color:#fff}
+.cycle-intro{margin-bottom:22px}
+.cycle-intro .chain-item{background:#f3f8f1;border-color:#cfe2cf}
+.cycle-intro .chain-item small{font-size:12.5px}
+.other-stages{display:flex;flex-wrap:wrap;gap:6px}
+.stage-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid #ead9ae;background:#fffaf0;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:650}
+.stage-chip.ok{border-color:#c6dfc9;background:#eef6ec;color:var(--leaf)}
+.stage-chip svg{width:13px;height:13px}
+@media(max-width:820px){.chain{grid-template-columns:minmax(0,1fr);gap:16px}.chain-item{flex-direction:row;align-items:center;gap:9px;padding:8px 10px}.chain-item small{margin-left:auto;text-align:right}.cycle-intro .chain-item{flex-direction:column;align-items:flex-start}.cycle-intro .chain-item small{margin-left:0;text-align:left}.chain li+li::before{left:22px;top:-13px;transform:rotate(135deg)}}
 </style>
 </head>
 <body>
@@ -427,8 +456,18 @@ const resultKinds = {
   feedback:{label:'得到別人的回饋',after:'老師或同學的回饋是',pa:'例如：教練說我的手臂擺動比較自然了'},
   surprise:{label:'結果和我想的不一樣',before:'我原本以為',after:'結果卻是',pb:'例如：平均一樣，就代表一樣穩',pa:'例如：兩次的起伏差很多'}
 };
+const causes = {
+  method:'方法不對',practice:'練習次數不夠',condition:'每次條件不一樣',concept:'不懂規則或概念',communicate:'溝通不清楚',tool:'不熟悉工具',plan:'時間沒安排好'
+};
+const statuses = {
+  solved:{label:'問題解決了',text:'問題解決了',short:'問題解決了'},
+  partly:{label:'改善了一些',text:'問題改善了一些，但還沒完全解決',short:'問題改善了一些'},
+  not:{label:'還沒解決，但找到方向',text:'問題還沒解決，但我找到了下次可以試的方向',short:'雖然還沒解決，但找到了方向'}
+};
+const limitsList = ['次數太少','每次條件不一樣','時間太短','只問了少數人','沒有測量其他數據','分工不平均','紀錄不完整'];
+const improveList = ['增加練習或測量次數','固定測量條件','提早安排時間','先查更多資料','把分工寫清楚','請更多人給回饋','換更好用的工具','請老師或教練確認'];
 const skillsList = ['解決問題','觀察與紀錄','資料整理與分析','邏輯思考','團隊合作','溝通表達','自主學習','運動專業知識','時間管理','創意設計','外語運用','安全與照顧他人'];
-const nextList = ['收集更多次的資料','請老師或教練再給建議','用在比賽或訓練中','教給隊友或學弟妹','學更多相關知識','和想讀的科系連結'];
+const nextList = ['用在比賽或訓練中','教給隊友或學弟妹','學更多相關知識','和想讀的科系連結','用在其他科目'];
 const titlePatterns = {
   how:{label:'〔主題〕：我怎麼〔做到〕',a:'主題',b:'做到什麼',pa:'例如：起跑第一步',pb:'例如：讓自己跑得更穩',make:(a,b)=>a+'：我怎麼'+b},
   ask:{label:'〔問題〕？用〔方法〕找答案',a:'一個問題',b:'用什麼方法',pa:'例如：平均一樣，誰比較穩',pb:'例如：折線圖',make:(a,b)=>a+'？用'+b+'找答案'},
@@ -438,6 +477,7 @@ const evidenceKinds = ['作品照片或掃描','學習單','表格或圖表','�
 const evidenceSources = ['我自己拍的','同學幫我拍的','我自己做的','老師提供的'];
 const checkItems = [
   ['five','作品有 5 個部分：標題與姓名、摘要、脈絡、過程與成果、心得反思。'],
+  ['cycle','有寫出完整的學習循環：過程、遇到的問題、怎麼解決、反思、下次怎麼改進。'],
   ['real','內容都是我真的做過的事，數字是真的紀錄，不是編出來的。'],
   ['mine','小組作品寫清楚了我負責的部分；引用的資料有寫來源。'],
   ['privacy','照片裡其他人的臉已經遮住，或已經問過對方同意。'],
@@ -452,17 +492,25 @@ const uploadSpecs = [
   ['認證','上傳後請任課老師認證；超過學校規定的時間就不能補'],
   ['勾選','每學年最多勾選 6 件送到中央資料庫（依學校公告）']
 ];
+const cycle = [
+  ['學習過程','我用了什麼方法、照什麼步驟做'],
+  ['遇到問題','卡在哪裡、原因是什麼'],
+  ['如何解決','怎麼處理、解決了多少'],
+  ['心得反思','學到什麼能力、哪裡還不夠'],
+  ['下次改進','下次怎麼做、怎麼確認有變好']
+];
 const fiveParts = [
   ['標題與姓名','讓人一看就知道你做了什麼。題目要具體，不要只寫「學習成果」。'],
   ['作品摘要','放在最前面，用一段話說清楚：什麼課、想弄清楚什麼、用什麼方法、結果是什麼、學到什麼。'],
   ['作品脈絡','寫出為什麼要做、來自哪一堂課的哪個單元。小組作品要寫你負責的部分。'],
-  ['過程與成果','寫出方法、步驟、遇到的困難和解決方式，再附上照片、表格等證據。'],
-  ['心得反思','不要只寫「很好玩、學到很多」。要寫學到什麼能力、自己哪裡改變、下一步要做什麼。']
+  ['過程與成果','寫出方法和步驟、遇到什麼問題、原因是什麼、怎麼解決，再附上照片、表格等證據。'],
+  ['心得反思','不要只寫「很好玩、學到很多」。要寫學到什麼能力、哪裡還不夠，以及下次怎麼改進、怎麼確認有變好。']
 ];
 const mistakes = [
   '只上傳學習單或照片，完全沒有說明。',
   '沒寫是哪一堂課、哪一個單元。',
   '心得只寫「很好玩」「學到很多」。',
+  '只寫成功的地方，沒寫遇到的問題、怎麼解決和下次怎麼改進。',
   '小組作品沒寫自己做了什麼。',
   '照片沒有說明，或拍到別人的臉卻沒有遮。',
   '把網路文章或 AI 寫的內容直接貼上，自己說不出來。'
@@ -478,12 +526,14 @@ const examples = [
     concept:'蹬地的施力方向',uses:['觀察自己的動作','比較前後的差別'],
     methods:['拍影片回看','做紀錄表','反覆練習'],
     step1:'請同學從側面幫我拍 5 次起跑',step2:'用慢動作回看，在紀錄表上記下每次有沒有補步',step3:'改用「往後推地」的口令，再拍 5 次來比較',
-    problem:'data',problemText:'一開始每次拍的角度都不一樣，很難比較',solve:'change',solveText:'在地上貼膠帶，固定手機的位置後重拍',
+    cause:'condition',causeText:'把兩段影片放在一起看，才發現手機的位置不一樣',status:'solved',problem:'data',problemText:'一開始每次拍的角度都不一樣，很難比較',solve:'change',solveText:'在地上貼膠帶，固定手機的位置後重拍',
     resultKind:'number',before:'5 次起跑有 3 次要補步',after:'5 次起跑只有 1 次要補步',resultText:'「往後推地」的口令讓我起跑比較穩，但我還沒有測量速度有沒有變快',
     evidence:[{kind:'表格或圖表',title:'起跑影片截圖與補步紀錄表',source:'同學幫我拍攝，紀錄表由我自己填寫',meaning:'表格記下每一次有沒有補步，可以看出從 3 次減少到 1 次'}],
     skills:['觀察與紀錄','解決問題','運動專業知識'],skillExample:'我自己設計紀錄表，每看完一次影片就打勾記錄',
     selfBefore:'只想把第一步跨得很遠',selfAfter:'會先看影片找出真正的問題，再決定怎麼練',
-    next:['收集更多次的資料','用在比賽或訓練中'],nextText:'下次多拍幾天的影片，也要用碼表測量速度'
+    limits:['次數太少','沒有測量其他數據'],limitText:'只比較了兩天、各 5 次，也還沒有測量速度',
+    improve:['增加練習或測量次數','固定測量條件'],improveText:'同一天交替用兩種口令，各拍 10 次，並用碼表測量時間',verifyText:'請同學用同一張紀錄表再判讀一次，看補步次數是不是一樣少',
+    next:['用在比賽或訓練中'],nextText:'把「往後推地」的口令放進賽前熱身'
   },
   {
     icon:'chart',tag:'田徑・數學B',cls:'體育班二年級',name:'示例同學',
@@ -493,12 +543,14 @@ const examples = [
     concept:'平均數、全距和折線圖',uses:['整理成圖表','比較前後的差別'],
     methods:['測量或計時','做紀錄表','畫圖表'],
     step1:'把兩次跑步每 100 公尺的秒數整理成表格',step2:'算出兩次的平均數和全距',step3:'畫成折線圖，比較兩條線的起伏',
-    problem:'tool',problemText:'我不太會用試算表畫折線圖',solve:'teacher',solveText:'請數學老師教我步驟，再自己練習畫了兩次',
+    cause:'tool',causeText:'以前沒有用過試算表的圖表功能',status:'solved',problem:'tool',problemText:'我不太會用試算表畫折線圖',solve:'teacher',solveText:'請數學老師教我步驟，再自己練習畫了兩次',
     resultKind:'surprise',before:'平均一樣，就代表兩次跑得一樣穩',after:'第一次的全距是 4 秒，第二次只有 2 秒，起伏差很多',resultText:'只看平均數看不出差別，加上全距和折線圖，才看得出第二次的配速比較穩',
     evidence:[{kind:'表格或圖表',title:'兩次跑步的分段秒數表與折線圖',source:'碼表紀錄，表格和圖由我自己製作',meaning:'列出每一段的秒數（32、36、32、36 與 33、34、34、35），可以重算平均和全距'}],
     skills:['資料整理與分析','邏輯思考','自主學習'],skillExample:'我發現只看平均會判斷錯，所以自己多算了全距來比較',
     selfBefore:'覺得平均數一樣就代表一樣好',selfAfter:'會同時看平均和起伏，來判斷自己的配速',
-    next:['收集更多次的資料','用在比賽或訓練中'],nextText:'之後每次練跑都記錄分段秒數，找出最適合我的配速'
+    limits:['次數太少'],limitText:'只比較了兩次跑步，而且是用手按碼表',
+    improve:['增加練習或測量次數','換更好用的工具'],improveText:'每次練跑都記錄分段秒數，改用手機計時 App',verifyText:'累積 10 次紀錄後，看全距有沒有越來越小',
+    next:['用在比賽或訓練中'],nextText:'比賽前用折線圖找出最適合我的配速'
   },
   {
     icon:'shield',tag:'跨項目・運動傷害防護',cls:'體育班二年級',name:'示例同學',
@@ -508,11 +560,13 @@ const examples = [
     concept:'緊急處理時要指定負責的人',uses:['設計練習或活動','寫出清楚的說明'],
     methods:['分組討論','請同學試用或試讀','試做再修改'],
     step1:'把第一次演練出錯的地方寫下來',step2:'把流程卡改成「點名誰負責、要做什麼」',step3:'請兩位沒看過的同學試讀，再修改一次',
-    problem:'team',problemText:'組員對誰負責打電話、誰留在傷者旁邊有不同想法',solve:'peer',solveText:'我們照老師的提醒，用點名的方式決定每個人的工作',
+    cause:'communicate',causeText:'原本的流程卡沒有寫負責人是誰',status:'partly',problem:'team',problemText:'組員對誰負責打電話、誰留在傷者旁邊有不同想法',solve:'peer',solveText:'我們照老師的提醒，用點名的方式決定每個人的工作',
     resultKind:'compare',before:'流程卡只寫「請人通知老師」',after:'流程卡寫清楚「2 號同學通知老師，回來後要回報已通知」',resultText:'試讀的同學都說得出自己的任務，但有人不知道什麼時候算完成，所以我又加了回報欄',
     evidence:[{kind:'作品照片或掃描',title:'流程卡第一版和第二版',source:'小組製作，第二版的文字由我修改',meaning:'兩張卡片放在一起，可以看出我加上了負責人和回報欄'}],
     skills:['團隊合作','溝通表達','安全與照顧他人'],skillExample:'我主動請沒看過流程卡的同學試讀，確認大家都看得懂',
     selfBefore:'以為流程寫出來，大家就會照著做',selfAfter:'知道要寫清楚「誰」做「什麼」，還要確認對方收到訊息',
+    limits:['只問了少數人'],limitText:'只有兩位同學試讀，還沒有真的照著卡片演練',
+    improve:['請更多人給回饋','請老師或教練確認'],improveText:'請沒看過流程卡的同學直接做一次模擬演練',verifyText:'記錄演練時老師還需要提醒幾次',
     next:['教給隊友或學弟妹'],nextText:'把流程卡貼在訓練場，讓隊友練習時也能照著演練'
   },
   {
@@ -523,12 +577,14 @@ const examples = [
     concept:'用動詞和時間順序寫說明',uses:['寫出清楚的說明'],
     methods:['查資料','請同學試用或試讀','試做再修改'],
     step1:'查田徑規則，用英文寫出起跑的步驟',step2:'請 3 位同學讀完，說出什麼時候才能起跑',step3:'把「預備」和「起跑」拆成兩句，再請同學讀一次',
-    problem:'unexpected',problemText:'我以為自己寫得很清楚，同學卻看錯了',solve:'change',solveText:'把一句話拆成兩句，並加上 Wait for the gun 的提醒',
+    cause:'method',causeText:'我把「預備」和「起跑」寫在同一句話裡',status:'solved',problem:'unexpected',problemText:'我以為自己寫得很清楚，同學卻看錯了',solve:'change',solveText:'把一句話拆成兩句，並加上 Wait for the gun 的提醒',
     resultKind:'number',before:'3 位同學中有 2 位答對',after:'3 位同學全部答對',resultText:'把步驟分開寫、加上等待的提醒，讀的人比較不會搞錯順序',
     evidence:[{kind:'作品照片或掃描',title:'英文說明卡初稿與修改稿',source:'我自己寫的作業，試讀紀錄由我整理',meaning:'標出我修改的句子，也標出同學看錯的地方'}],
     skills:['外語運用','溝通表達','解決問題'],skillExample:'我從同學看錯的地方，找出自己的句子哪裡寫得不清楚',
     selfBefore:'覺得英文文法寫對就好',selfAfter:'會先想一想讀的人看不看得懂',
-    next:['學更多相關知識'],nextText:'之後想用英文介紹我的專項運動，給來交流的外國選手看'
+    limits:['只問了少數人'],limitText:'同一批同學第二次讀，可能已經記得答案',
+    improve:['請更多人給回饋'],improveText:'找兩組沒讀過的同學，一組讀初稿、一組讀修改稿',verifyText:'比較兩組答對的人數',
+    next:['學更多相關知識'],nextText:'用英文介紹我的專項運動，給來交流的外國選手看'
   },
   {
     icon:'target',tag:'跨項目・健康與休閒運動',cls:'體育班二年級',name:'示例同學',
@@ -538,12 +594,14 @@ const examples = [
     concept:'活動難度要由簡單到困難',uses:['設計練習或活動','比較前後的差別'],
     methods:['試做再修改','訪問或問卷','做紀錄表'],
     step1:'第一次試辦，記錄每一關排隊的人數',step2:'問兩位同學為什麼會卡在第一關',step3:'把簡單的關卡移到前面，再試辦一次',
-    problem:'unexpected',problemText:'我以為大家看一次示範就會，結果第一關卡住最多人',solve:'change',solveText:'把最難的關卡移到最後，並安排一位同學在旁邊教',
+    cause:'method',causeText:'問了同學才知道，第一關要同時聽規則又學動作',status:'partly',problem:'unexpected',problemText:'我以為大家看一次示範就會，結果第一關卡住最多人',solve:'change',solveText:'把最難的關卡移到最後，並安排一位同學在旁邊教',
     resultKind:'compare',before:'第一關同時有 6 個人在排隊等示範',after:'大部分同學可以自己從第一關開始玩',resultText:'改了關卡順序後排隊變少，但第二關還是需要有人在旁邊教',
     evidence:[{kind:'表格或圖表',title:'關卡動線圖兩版與排隊紀錄表',source:'小組製作，排隊紀錄由我負責記錄',meaning:'比較兩版的關卡順序，也看得出哪一關還需要人教'}],
     skills:['團隊合作','創意設計','解決問題'],skillExample:'我提出換關卡順序的想法，並和組員一起重畫動線圖',
     selfBefore:'只想把活動設計得很好玩',selfAfter:'會先想參加的人會不會卡住、需不需要有人幫忙',
-    next:['和想讀的科系連結'],nextText:'我想讀休閒運動相關科系，以後設計活動都會先試辦再修改'
+    limits:['時間太短','紀錄不完整'],limitText:'第二次試辦的人有些已經玩過，排隊人數也沒有每次都記到',
+    improve:['把分工寫清楚','增加練習或測量次數'],improveText:'安排一位同學專門記錄每一關的排隊人數',verifyText:'找第一次參加的同學再試辦一次，比較兩次的排隊人數',
+    next:['和想讀的科系連結'],nextText:'我想讀休閒運動相關科系，以後設計活動都先試辦再修改'
   },
   {
     icon:'list',tag:'籃球・體育',cls:'體育班一年級',name:'示例同學',
@@ -553,12 +611,14 @@ const examples = [
     concept:'軸心腳與走步規則',uses:['解釋看到的現象','觀察自己的動作'],
     methods:['查資料','拍影片回看','請教老師或教練'],
     step1:'完成老師給的籃球規則學習單',step2:'看比賽影片，找出 3 次走步並寫下原因',step3:'請同學拍我接球轉身，檢查軸心腳有沒有移動',
-    problem:'skill',problemText:'我接球後一緊張，軸心腳就會移動',solve:'teacher',solveText:'老師教我接球後先停一拍，確認軸心腳再轉身',
+    cause:'practice',causeText:'看影片才發現我接球時沒有先停穩',status:'partly',problem:'skill',problemText:'我接球後一緊張，軸心腳就會移動',solve:'teacher',solveText:'老師教我接球後先停一拍，確認軸心腳再轉身',
     resultKind:'number',before:'練習接球轉身 10 次，有 4 次走步',after:'練習接球轉身 10 次，只剩 1 次走步',resultText:'我現在說得出走步的原因，練習時也能提醒隊友',
     evidence:[{kind:'學習單',title:'籃球規則學習單與比賽影片截圖',source:'老師提供學習單，影片截圖和說明由我整理',meaning:'學習單是我的答案，截圖標出軸心腳移動的瞬間'}],
     skills:['運動專業知識','觀察與紀錄','自主學習'],skillExample:'寫完學習單後，我自己去找比賽影片來對照規則',
     selfBefore:'被吹走步時只會覺得裁判太嚴格',selfAfter:'會先想自己的動作哪裡不符合規則',
-    next:['用在比賽或訓練中','學更多相關知識'],nextText:'比賽時注意軸心腳，也想去考籃球 C 級裁判'
+    limits:['次數太少'],limitText:'只在練習時測試，還沒有在比賽中試過',
+    improve:['增加練習或測量次數','請老師或教練確認'],improveText:'在對抗練習中請同學幫我記錄走步次數',verifyText:'比較練習賽前後被吹走步的次數',
+    next:['學更多相關知識'],nextText:'想去考籃球 C 級裁判'
   }
 ];
 
@@ -613,10 +673,12 @@ const iconPaths = {
   shield:'<path d="m12 22 6-4c1.5-1 2-3 2-5V6l-8-4-8 4v7c0 2 .5 4 2 5z"/><path d="m8 12 3 3 5-5"/>',
   chart:'<path d="M4 4v16h16M8 16v-4m5 4V8m5 8V5"/>',
   bulb:'<path d="M9 18h6m-5 3h4m-5-5c0-2-3-3-3-7a6 6 0 1 1 12 0c0 4-3 5-3 7"/>',
+  alert:'<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5m0 3v.01"/>',
+  up:'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
   close:'<path d="m6 6 12 12M18 6 6 18"/>'
 };
 
-const multiMax = {uses:2,roles:4,teacherGave:3,methods:3,skills:3,next:2};
+const multiMax = {uses:2,roles:4,teacherGave:3,methods:3,skills:3,limits:2,improve:2,next:2};
 const choiceSets = {
   course:Object.keys(courses).map(key=>[key,key]),
   semester:semesters.map(key=>[key,key]),
@@ -626,6 +688,10 @@ const choiceSets = {
   motive:Object.entries(motives).map(([key,item])=>[key,item.label]),
   problem:Object.entries(problems),
   solve:Object.entries(solves),
+  cause:Object.entries(causes),
+  status:Object.entries(statuses).map(([key,item])=>[key,item.label]),
+  limits:limitsList.map(key=>[key,key]),
+  improve:improveList.map(key=>[key,key]),
   resultKind:Object.entries(resultKinds).map(([key,item])=>[key,item.label]),
   titlePattern:Object.entries(titlePatterns).map(([key,item])=>[key,item.label]),
   uses:usesList.map(key=>[key,key]),
@@ -635,18 +701,30 @@ const choiceSets = {
   skills:skillsList.map(key=>[key,key]),
   next:nextList.map(key=>[key,key])
 };
-const singleFields = ['course','semester','workType','team','groupSize','motive','problem','solve','resultKind','titlePattern'];
+const singleFields = ['course','semester','workType','team','groupSize','motive','problem','cause','solve','status','resultKind','titlePattern'];
 const multiFields = Object.keys(multiMax);
-const textFields = ['cls','name','teacher','courseOther','unit','title','titleA','titleB','situation','question','concept','roleText','step1','step2','step3','problemText','solveText','before','after','resultText','skillExample','selfBefore','selfAfter','nextText','brief','refs','legacy'];
+const textFields = ['cls','name','teacher','courseOther','unit','title','titleA','titleB','situation','question','concept','roleText','step1','step2','step3','problemText','causeText','solveText','before','after','resultText','skillExample','selfBefore','selfAfter','limitText','improveText','verifyText','nextText','brief','refs','legacy'];
 const steps = [
   {title:'選課程',caption:'基本資料與題目',icon:'book',heading:'選課程、定題目',lead:'先點選這是哪一堂課的作品，再幫它取一個題目。'},
-  {title:'為什麼做',caption:'作品脈絡',icon:'target',heading:'為什麼做？（作品脈絡）',lead:'讓看的人知道：你為什麼要做、和哪一堂課有關。'},
-  {title:'怎麼做',caption:'學習過程',icon:'pencil',heading:'怎麼做？（學習過程）',lead:'寫出你用的方法、做的步驟，以及遇到的困難。'},
-  {title:'做出什麼',caption:'成果與佐證',icon:'evidence',heading:'做出什麼？（成果與佐證）',lead:'說出結果，再放上照片或紀錄當證據。'},
-  {title:'學到什麼',caption:'心得反思',icon:'bulb',heading:'學到什麼？（心得反思）',lead:'不要只寫「很好玩」。寫出你學到的能力、自己的改變和下一步。'},
-  {title:'完成上傳',caption:'摘要・簡述・檢查',icon:'list',heading:'完成上傳',lead:'看自動產生的摘要、複製 100 字簡述、做最後檢查，再存成 PDF。'}
+  {title:'為什麼做',caption:'動機與脈絡',icon:'target',heading:'為什麼做？（作品脈絡）',lead:'讓看的人知道：你為什麼要做、和哪一堂課有關。'},
+  {title:'學習過程',caption:'方法與步驟',icon:'pencil',heading:'學習過程：我怎麼做？',lead:'寫出你用的方法，再照順序寫出步驟。',core:true},
+  {title:'遇到問題',caption:'困難與原因',icon:'alert',heading:'遇到問題：我卡在哪裡？',lead:'每個人都會卡關。寫出遇到什麼困難、你覺得原因是什麼。',core:true},
+  {title:'如何解決',caption:'解決方法',icon:'shield',heading:'如何解決：我怎麼處理？',lead:'寫出你怎麼解決，以及解決了多少。沒有完全解決也可以誠實寫。',core:true},
+  {title:'成果佐證',caption:'結果與照片',icon:'evidence',heading:'成果與佐證：我做出了什麼？',lead:'說出結果，再放上照片或紀錄當證據。'},
+  {title:'心得反思',caption:'能力與不足',icon:'bulb',heading:'心得反思：我學到什麼？哪裡還不夠？',lead:'不要只寫「很好玩」。寫出學到的能力、自己的改變，以及這次還不夠好的地方。',core:true},
+  {title:'下次改進',caption:'改進與確認',icon:'up',heading:'下次改進：我會怎麼做得更好？',lead:'根據剛剛寫的不足，想一個下次能做到的改法，再想好怎麼確認有沒有變好。',core:true},
+  {title:'完成上傳',caption:'簡述與檢查',icon:'list',heading:'完成上傳',lead:'檢查完成度、看自動產生的摘要、複製 100 字簡述，再存成 PDF。'}
 ];
-const sectionTitles = ['','一、作品脈絡（為什麼做、和課程的關係）','二、學習過程（我怎麼做）','三、成果與佐證（我做出了什麼）','四、心得反思（我學到什麼）'];
+const reportSections = [
+  ['一、作品脈絡（為什麼做、和課程的關係）',[1]],
+  ['二、學習過程（我怎麼做）',[2]],
+  ['三、遇到的問題與解決方法',[3,4]],
+  ['四、成果與佐證（我做出了什麼）',[5]],
+  ['五、心得反思（我學到什麼、哪裡還不夠）',[6]],
+  ['六、下次改進（我會怎麼做得更好）',[7]]
+];
+const resultStep = 5;
+const finishStep = 8;
 const schoolLine = '國立草屯商工 普通型高中體育班';
 const storageKey = 'ctvs-course-portfolio-v2';
 const legacyKey = 'ctvs-course-portfolio-v1';
@@ -863,8 +941,19 @@ function genProcess(d){
     const value = d['step'+(index+1)];
     return index<2 || filled(value) ? label+'：'+val(value,'寫下'+label)+'。' : '';
   }).filter(Boolean).join('\n');
-  const third = '過程中遇到的困難是「'+(problems[d.problem] ?? gap('選一個困難'))+'」：'+val(d.problemText,'具體情況')+'。我解決的方式是「'+(solves[d.solve] ?? gap('選一個解決方法'))+'」：'+val(d.solveText,'你怎麼做')+'。';
-  return [first,lines,third];
+  return [first,lines];
+}
+function genProblem(d){
+  return [
+    '過程中，我遇到的困難是「'+(problems[d.problem] ?? gap('選一個困難'))+'」：'+val(d.problemText,'具體情況')+'。',
+    '我覺得原因是'+(causes[d.cause] ?? gap('選一個原因'))+(clause(d.causeText)?'，'+clause(d.causeText):'')+'。'
+  ];
+}
+function genSolve(d){
+  return [
+    '為了解決這個問題，我的方式是「'+(solves[d.solve] ?? gap('選一個解決方法'))+'」：'+val(d.solveText,'你實際怎麼做')+'。',
+    '結果，'+(statuses[d.status]?.text ?? gap('選擇解決了多少'))+'。'
+  ];
 }
 function genResult(d){
   const kind = resultKinds[d.resultKind];
@@ -882,15 +971,24 @@ function genReflect(d){
   return [
     '這次我最大的收穫，是學到'+listOr(d.skills,'選擇能力')+'的能力。例如：'+val(d.skillExample,'舉一個例子')+'。',
     '以前的我'+val(d.selfBefore,'以前的你')+'；現在的我'+val(d.selfAfter,'現在的你')+'。',
-    '接下來，我想'+listOr(d.next,'選擇下一步')+'。具體來說，'+val(d.nextText,'具體想做什麼')+'。'
+    '不過，這次還不夠好的地方是'+listOr(d.limits,'選擇不足的地方')+(clause(d.limitText)?'：'+clause(d.limitText):'')+'。'
   ];
+}
+function genImprove(d){
+  const parts = [
+    '下次我會'+listOr(d.improve,'選擇改進方法')+'。具體的做法是：'+val(d.improveText,'具體怎麼改')+'。',
+    '我會用這個方法確認有沒有變好：'+val(d.verifyText,'怎麼確認有變好')+'。'
+  ];
+  if(d.next.length) parts.push('這次學到的，我還想'+list(d.next)+(clause(d.nextText)?'：'+clause(d.nextText):'')+'。');
+  return parts;
 }
 function genSummary(d){
   const type = workTypes[d.workType]?.name ?? gap('作品類型');
   return '這是我在'+val(d.semester,'學期')+'「'+val(courseName(d),'課名')+'」課「'+val(bare(d.unit),'單元')+'」單元完成的'+type+'（'+(teamLabel(d)||gap('個人或小組'))+'）。'
     +'我想弄清楚「'+val(d.question,'你的問題')+'？」，所以用'+listOr(d.methods,'方法')+'的方法進行。'
+    +'過程中遇到「'+(problems[d.problem] ?? gap('困難'))+'」的困難，我用「'+(solves[d.solve] ?? gap('解決方法'))+'」的方式處理，'+(statuses[d.status]?.short ?? gap('解決了多少'))+'。'
     +'結果：'+val(d.resultText,'最重要的結果')+'。'
-    +'這次我學到'+listOr(d.skills,'能力')+'的能力，現在的我'+val(d.selfAfter,'現在的你')+'。';
+    +'這次我學到'+listOr(d.skills,'能力')+'的能力；下次我會'+listOr(d.improve,'改進方法')+'。';
 }
 function genBrief(d){
   const course = courseName(d), unit = bare(d.unit), question = clause(d.question), result = clause(d.resultText);
@@ -909,7 +1007,7 @@ function briefValue(d){
   return d.briefEdited ? d.brief : genBrief(d);
 }
 function sectionParts(d,index){
-  return [[],genContext,genProcess,genResult,genReflect][index]?.(d) ?? [];
+  return [null,genContext,genProcess,genProblem,genSolve,genResult,genReflect,genImprove][index]?.(d) ?? [];
 }
 function headHtml(d){
   return '<p class="live-title">'+(filled(d.title)?esc(d.title.trim()):'<mark class="gap">作品題目</mark>')+'</p>'
@@ -928,9 +1026,12 @@ function stepDone(d){
   return [
     filled(courseName(d)) && filled(d.semester) && filled(d.unit) && Boolean(d.workType) && Boolean(d.team) && (d.team!=='group' || (filled(d.groupSize) && roleList(d).length>0)) && filled(d.title),
     Boolean(d.motive) && filled(d.situation) && filled(d.question) && filled(d.concept) && d.uses.length>0,
-    d.methods.length>0 && filled(d.step1) && filled(d.step2) && Boolean(d.problem) && filled(d.problemText) && Boolean(d.solve) && filled(d.solveText),
+    d.methods.length>0 && filled(d.step1) && filled(d.step2),
+    Boolean(d.problem) && filled(d.problemText) && Boolean(d.cause),
+    Boolean(d.solve) && filled(d.solveText) && Boolean(d.status),
     Boolean(d.resultKind) && filled(d.after) && (!needsBefore(d) || filled(d.before)) && filled(d.resultText) && d.evidence.some(completeEvidence),
-    d.skills.length>0 && filled(d.skillExample) && filled(d.selfBefore) && filled(d.selfAfter) && d.next.length>0 && filled(d.nextText),
+    d.skills.length>0 && filled(d.skillExample) && filled(d.selfBefore) && filled(d.selfAfter) && d.limits.length>0,
+    d.improve.length>0 && filled(d.improveText) && filled(d.verifyText),
     checkItems.every(([key])=>d.checks[key]) && charLen(briefValue(d).trim())>0 && charLen(briefValue(d))<=100
   ];
 }
@@ -938,16 +1039,19 @@ function elements(d){
   const done = stepDone(d);
   return [
     ['標題與姓名',filled(d.title)&&filled(d.name),0],
-    ['作品摘要',!hasGap(genSummary(d)),5],
+    ['作品摘要',!hasGap(genSummary(d)),finishStep],
     ['作品脈絡',done[0]&&done[1],1],
-    ['過程與成果',done[2]&&done[3],2],
-    ['心得反思',done[4],4]
+    ['過程與成果',done[2]&&done[3]&&done[4]&&done[5],2],
+    ['心得反思',done[6]&&done[7],6]
   ];
+}
+function percent(d){
+  return Math.round(stepDone(d).filter(Boolean).length/steps.length*100);
 }
 function missing(d){
   const done = stepDone(d);
   const messages = [];
-  for(let index=0;index<5;index++) if(!done[index]) messages.push('第 '+(index+1)+' 步「'+steps[index].title+'」還有沒完成的地方。');
+  for(let index=0;index<finishStep;index++) if(!done[index]) messages.push('第 '+(index+1)+' 步「'+steps[index].title+'」還有沒完成的地方。');
   if(!filled(d.name)) messages.push('在第 1 步填上姓名，報告最上面要有「標題與姓名」。');
   if(!d.evidence.some(completeEvidence)) messages.push('至少放一張作品照片或紀錄，並寫上標題和一句說明。');
   if(charLen(briefValue(d))>100) messages.push('100 字簡述超過字數，請刪短一點。');
@@ -959,12 +1063,12 @@ function renderStatus(){
   if(!panel) return;
   const d = draft();
   const done = stepDone(d);
-  const parts = elements(d);
-  const percentage = Math.round(done.filter(Boolean).length/steps.length*100);
+  const percentage = percent(d);
   const saved = d.updated ? '草稿已自動存在這個瀏覽器' : '填寫後會自動存在這個瀏覽器';
-  panel.innerHTML = '<div class="status-top"><div class="side-title"><span>'+icon('list')+'</span><h3>合格作品的 5 個部分</h3></div><span class="pct">'+percentage+'%</span></div>'
-    +'<progress class="progress" value="'+percentage+'" max="100" aria-label="寫作進度"></progress>'
-    +'<ul class="progress-list">'+parts.map(([label,ok,target])=>'<li class="'+(ok?'done':'')+'"><span class="status-icon">'+(ok?icon('check'):'')+'</span><button type="button" class="plain part-link" data-action="step" data-key="'+target+'">'+label+'</button><small>'+(ok?'完成':'待補')+'</small></li>').join('')+'</ul>'
+  panel.innerHTML = '<div class="status-top"><div class="side-title"><span>'+icon('list')+'</span><h3>完成度</h3></div><span class="pct">'+percentage+'%</span></div>'
+    +'<progress class="progress" value="'+percentage+'" max="100" aria-label="完成度"></progress>'
+    +'<ol class="progress-list stage-list">'+steps.map((item,index)=>'<li class="'+(done[index]?'done':'')+(item.core?' core':'')+'"><span class="status-icon">'+(done[index]?icon('check'):'')+'</span><button type="button" class="plain part-link" data-action="step" data-key="'+index+'">'+(index+1)+'. '+item.title+'</button><small>'+(done[index]?'完成':'待補')+'</small></li>').join('')+'</ol>'
+    +'<p class="stage-note"><span class="core-dot"></span>粗體是學習循環：過程 → 問題 → 解決 → 反思 → 改進，五個都要寫。</p>'
     +'<div class="save-status"><span></span><span>'+(storageOK?saved:'瀏覽器儲存失敗，請先下載草稿備份')+'</span></div>';
   app.querySelectorAll('.step').forEach((tab,index)=>{
     tab.classList.toggle('complete',done[index]);
@@ -973,7 +1077,6 @@ function renderStatus(){
   const choose = document.querySelector('#selected-draft');
   if(choose) choose.textContent = draftName(d);
 }
-
 /* ---------- 介面元件 ---------- */
 function field(id,label,value,opts={}){
   const attr = 'id="'+esc(opts.domId ?? id)+'" '+(opts.evidence?'data-e-field':'data-field')+'="'+esc(id)+'"';
@@ -1083,8 +1186,25 @@ function renderProcess(d,ex){
       +shortInput('step2','第二步',d,{placeholder:'例如：'+ex.step2,max:60,suggest:35})
       +shortInput('step3','第三步',d,{optional:true,placeholder:'例如：'+ex.step3,max:60,suggest:35}),
       '第一步：'+ex.step1+'\n第二步：'+ex.step2+'\n第三步：'+ex.step3)
-    +question(id(3),3,'過程中遇到什麼困難？','每個人都會遇到困難，寫出來反而加分。',chips('problem',d,id(3))+shortInput('problemText','具體是什麼情況？',d,{placeholder:'例如：'+ex.problemText,max:60,suggest:35}),'選了「'+problems[ex.problem]+'」：'+ex.problemText+'。')
-    +question(id(4),4,'你怎麼解決？','',chips('solve',d,id(4))+shortInput('solveText','你實際怎麼做？',d,{placeholder:'例如：'+ex.solveText,max:60,suggest:35}),'選了「'+solves[ex.solve]+'」：'+ex.solveText+'。')
+    +livePreview(d,ex)+subnav();
+}
+function renderProblem(d,ex){
+  const id = n=>'q3-'+n;
+  return panelTitle(3)+refBar(d)
+    +question(id(1),1,'過程中遇到什麼困難？','點一個最主要的。寫出困難不會扣分，教授反而想看你怎麼面對。',chips('problem',d,id(1)),'選了：'+problems[ex.problem])
+    +question(id(2),2,'具體是什麼情況？','寫一個畫面：哪裡卡住、發生什麼事。',shortInput('problemText','當時的情況',d,{placeholder:'例如：'+ex.problemText,max:60,suggest:35}),ex.problemText+'。')
+    +question(id(3),3,'你覺得原因是什麼？','先點一個原因，再寫你怎麼發現的（可以不寫）。',chips('cause',d,id(3))
+      +shortInput('causeText','我怎麼發現原因的？',d,{optional:true,placeholder:'例如：'+ex.causeText,max:60,suggest:35}),
+      '選了「'+causes[ex.cause]+'」：'+ex.causeText+'。')
+    +livePreview(d,ex)+subnav();
+}
+function renderSolve(d,ex){
+  const id = n=>'q4-'+n;
+  return panelTitle(4)+refBar(d)
+    +(filled(d.problemText)?guide('你剛剛寫的問題',clause(d.problemText)+'。'):'')
+    +question(id(1),1,'你用什麼方式解決？','',chips('solve',d,id(1)),'選了：'+solves[ex.solve])
+    +question(id(2),2,'你實際怎麼做？','寫出你做了什麼動作，不要只寫「我很努力」。',shortInput('solveText','我的做法',d,{placeholder:'例如：'+ex.solveText,max:60,suggest:35}),ex.solveText+'。')
+    +question(id(3),3,'問題解決了多少？','誠實點選就好。還沒解決也沒關係，下次改進的步驟會用到。',chips('status',d,id(3)),'選了：'+statuses[ex.status].label)
     +livePreview(d,ex)+subnav();
 }
 function evidenceCard(item,index){
@@ -1099,12 +1219,12 @@ function evidenceCard(item,index){
     +'<div class="mini-chips">'+evidenceSources.map(value=>'<button type="button" class="chip small" data-action="evidence-source" data-value="'+esc(value)+'">'+esc(value)+'</button>').join('')+'</div></div></div></article>';
 }
 function renderResult(d,ex){
-  const id = n=>'q3-'+n;
+  const id = n=>'q5-'+n;
   const kind = resultKinds[d.resultKind];
   const exKind = resultKinds[ex.resultKind];
   const exPair = (exKind.before?exKind.before+'：'+ex.before+'\n':'')+exKind.after+'：'+ex.after;
   const pair = kind ? (kind.before?shortInput('before',kind.before,d,{placeholder:kind.pb,max:60,suggest:30}):'')+shortInput('after',kind.after,d,{placeholder:kind.pa,max:60,suggest:30}) : '<p class="muted small">先在上一題點一個，這裡就會出現要填的格子。</p>';
-  return panelTitle(3)+refBar(d)
+  return panelTitle(resultStep)+refBar(d)
     +question(id(1),1,'你的成果比較像哪一種？','',chips('resultKind',d,id(1)),'選了：'+exKind.label)
     +question(id(2),2,'把成果寫出來','有數字就寫數字和單位，例如「5 次中有 3 次」「34 秒」。',pair,exPair)
     +question(id(3),3,'最重要的結果是什麼？','一句話就好。結果沒有變好也可以寫，誠實最重要。',shortInput('resultText','我的發現',d,{placeholder:'例如：'+ex.resultText,max:80,suggest:45}),ex.resultText+'。')
@@ -1115,37 +1235,63 @@ function renderResult(d,ex){
     +livePreview(d,ex)+subnav();
 }
 function renderReflect(d,ex){
-  const id = n=>'q4-'+n;
-  return panelTitle(4)+refBar(d)
+  const id = n=>'q6-'+n;
+  return panelTitle(6)+refBar(d)
     +question(id(1),1,'你學到哪些能力？','點最有感覺的 1～3 個。',chips('skills',d,id(1)),'選了：'+exChoice(ex,'skills'))
     +question(id(2),2,'舉一個例子，證明你有這個能力','寫一件你真的做過的事，不要寫「我很認真」。',shortInput('skillExample','例如…',d,{placeholder:'例如：'+ex.skillExample,max:70,suggest:40}),ex.skillExample+'。')
     +question(id(3),3,'你有什麼改變？','把「以前」和「現在」各寫一句。',
       shortInput('selfBefore','以前的我',d,{prefix:'以前的我',placeholder:ex.selfBefore,max:50,suggest:25})
       +shortInput('selfAfter','現在的我',d,{prefix:'現在的我',placeholder:ex.selfAfter,max:50,suggest:25}),
       '以前的我'+ex.selfBefore+'；現在的我'+ex.selfAfter+'。')
-    +question(id(4),4,'接下來你想做什麼？','',chips('next',d,id(4))+shortInput('nextText','具體想做什麼？',d,{placeholder:'例如：'+ex.nextText,max:60,suggest:35}),'選了「'+exChoice(ex,'next')+'」：'+ex.nextText+'。')
+    +question(id(4),4,'這次還不夠好的地方是什麼？','每份作品都有限制，寫出來代表你有想清楚。點 1～2 個，再補一句（可以不寫）。',chips('limits',d,id(4))
+      +shortInput('limitText','具體來說',d,{optional:true,placeholder:'例如：'+ex.limitText,max:60,suggest:35}),
+      '選了「'+exChoice(ex,'limits')+'」：'+ex.limitText+'。')
+    +livePreview(d,ex)+subnav();
+}
+function renderImprove(d,ex){
+  const id = n=>'q7-'+n;
+  const reminder = [d.limits.length?'不夠好的地方：'+list(d.limits):'',statuses[d.status]&&d.status!=='solved'?'問題'+statuses[d.status].short.replace(/^問題/,''):''].filter(Boolean).join('；');
+  return panelTitle(7)+refBar(d)
+    +(reminder?guide('根據你前面寫的',reminder+'。下次改進要對準這些地方。'):'')
+    +question(id(1),1,'下次你會怎麼改進？','點 1～2 個。',chips('improve',d,id(1)),'選了：'+exChoice(ex,'improve'))
+    +question(id(2),2,'具體要怎麼做？','寫一個下次真的做得到的做法，最好有數字或時間。',shortInput('improveText','下次的做法',d,{placeholder:'例如：'+ex.improveText,max:70,suggest:40}),ex.improveText+'。')
+    +question(id(3),3,'怎麼確認有沒有變好？','想一個可以比較的方法，例如再測一次、請人再看一次。',shortInput('verifyText','確認的方法',d,{placeholder:'例如：'+ex.verifyText,max:60,suggest:35}),ex.verifyText+'。')
+    +question(id(4),4,'這次學到的，還可以用在哪裡？','可以不選。',chips('next',d,id(4))
+      +shortInput('nextText','具體想做什麼？',d,{optional:true,placeholder:'例如：'+ex.nextText,max:60,suggest:35}),
+      '選了「'+exChoice(ex,'next')+'」：'+ex.nextText+'。')
     +livePreview(d,ex)+subnav();
 }
 function renderFinish(d){
   const parts = elements(d);
   const notes = missing(d);
   const brief = briefValue(d);
-  return panelTitle(5)
-    +'<div class="five">'+parts.map(([label,ok,target],index)=>'<button type="button" class="five-item'+(ok?' ok':'')+'" data-action="step" data-key="'+target+'"><span class="five-num">'+(ok?icon('check'):index+1)+'</span><strong>'+label+'</strong><small>'+(ok?'完成':'待補，點我回去寫')+'</small></button>').join('')+'</div>'
-    +(notes.length?'<div class="review"><h3>還可以補強的地方</h3><ul class="review-notes">'+notes.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':guide('五個部分都完成了','可以預覽報告，存成 PDF 後上傳。'))
-    +question('q5-1',1,'作品摘要（自動產生）','摘要會放在報告最前面，教授通常先看這裡。想改內容，就回到前面的步驟修改。','<p class="summary-text">'+rich(genSummary(d))+'</p>','')
-    +question('q5-2',2,'上傳用的 100 字簡述','系統已經幫你寫好。你可以修改，但不能超過 100 字（標點、空白都算）。',
+  return panelTitle(finishStep)
+    +'<div id="completion">'+completionHtml(d)+'</div>'
+    +(notes.length?'<div class="review"><h3>還可以補強的地方</h3><ul class="review-notes">'+notes.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':guide('學習循環和五個部分都完成了','可以預覽報告，存成 PDF 後上傳。'))
+    +question('q8-1',1,'作品摘要（自動產生）','摘要會放在報告最前面，教授通常先看這裡。想改內容，就回到前面的步驟修改。','<p class="summary-text">'+rich(genSummary(d))+'</p>','')
+    +question('q8-2',2,'上傳用的 100 字簡述','系統已經幫你寫好。你可以修改，但不能超過 100 字（標點、空白都算）。',
       '<textarea id="f-brief" data-field="brief" class="brief-box" maxlength="300" aria-label="100 字簡述" placeholder="把前面的步驟填完，這裡會自動產生。">'+esc(brief)+'</textarea>'
       +'<div class="brief-row"><span class="count big" data-count="brief" data-suggest="100"></span><span class="brief-actions">'+button('重新產生','regen-brief',{icon:'back'})+button('複製簡述','copy-brief',{icon:'list',cls:'btn primary'})+'</span></div>',
       ''+genBrief(exampleDrafts[refIndex(d)]))
-    +question('q5-3',3,'參考資料與 AI 使用說明','有查網路、書或用 AI 幫忙，就寫在這裡。沒有可以不寫。',
+    +question('q8-3',3,'參考資料與 AI 使用說明','有查網路、書或用 AI 幫忙，就寫在這裡。沒有可以不寫。',
       '<textarea id="f-refs" data-field="refs" maxlength="800" placeholder="例如：參考資料：中華民國田徑協會規則。AI：用 ChatGPT 檢查錯字，內容是我自己寫的。">'+esc(d.refs)+'</textarea>','')
-    +question('q5-4',4,'上傳前最後檢查','每一項都做到了，就打勾。',
+    +question('q8-4',4,'上傳前最後檢查','每一項都做到了，就打勾。',
       '<ul class="checks">'+checkItems.map(([key,label])=>'<li><label><input type="checkbox" data-check="'+key+'"'+(d.checks[key]?' checked':'')+'><span>'+esc(label)+'</span></label></li>').join('')+'</ul>'
       +specTable(),'')
     +'<div class="guide">'+icon('target')+'<div><strong>面試可能會問（先想好怎麼回答）</strong><p>這份作品你自己負責哪一部分？你怎麼知道結果是真的有改變？如果再做一次，你會改哪裡？</p></div></div>'
     +'<div class="finish-actions">'+button('預覽報告','preview',{icon:'export',cls:'btn primary'})+button('列印／存成 PDF','print',{icon:'download'})+button('下載文字稿','text',{icon:'download'})+'</div>'
-    +'<div class="subnav">'+button('上一步','step',{key:4,icon:'back'})+button('看範例作品','cases',{icon:'book'})+'</div>';
+    +'<div class="subnav">'+button('上一步','step',{key:finishStep-1,icon:'back'})+button('看範例作品','cases',{icon:'book'})+'</div>';
+}
+function completionHtml(d){
+  const parts = elements(d);
+  const done = stepDone(d);
+  const coreSteps = steps.map((item,index)=>[item,index]).filter(([item])=>item.core);
+  const others = steps.map((item,index)=>[item,index]).filter(([item,index])=>!item.core && index!==finishStep);
+  return ''
+    +'<section class="q completion" aria-labelledby="done-title"><div class="completion-head"><h3 id="done-title">完成度 '+percent(d)+'%</h3><progress class="progress" value="'+percent(d)+'" max="100" aria-label="完成度"></progress></div>'
+    +'<p class="chain-label">學習循環（五個都要完成）</p><ol class="chain">'+coreSteps.map(([item,index])=>'<li><button type="button" class="chain-item'+(done[index]?' ok':'')+'" data-action="step" data-key="'+index+'"><span class="five-num">'+(done[index]?icon('check'):'!')+'</span><strong>'+item.title+'</strong><small>'+(done[index]?'完成':'待補，點我回去寫')+'</small></button></li>').join('')+'</ol>'
+    +'<p class="chain-label">其他必填</p><div class="other-stages">'+others.map(([item,index])=>'<button type="button" class="stage-chip'+(done[index]?' ok':'')+'" data-action="step" data-key="'+index+'">'+(done[index]?icon('check'):'')+item.title+(done[index]?'':'（待補）')+'</button>').join('')+'</div>'
+    +'<p class="chain-label">對照作伙學五個部分</p><div class="other-stages">'+parts.map(([label,ok,target])=>'<button type="button" class="stage-chip'+(ok?' ok':'')+'" data-action="step" data-key="'+target+'">'+(ok?icon('check'):'')+label+'</button>').join('')+'</div></section>';
 }
 function specTable(){
   return '<div class="table-scroll"><table class="matrix spec"><caption>學習歷程系統的上傳規定</caption><tbody>'+uploadSpecs.map(([name,rule])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(rule)+'</td></tr>').join('')+'</tbody></table></div>';
@@ -1163,7 +1309,7 @@ function renderWorkspace(){
   const selected = state.drafts.map(item=>'<option value="'+esc(item.id)+'"'+(item.id===d.id?' selected id="selected-draft"':'')+'>'+esc(draftName(item))+'</option>').join('');
   const tabs = steps.map((item,index)=>'<button class="step'+(done[index]?' complete':'')+'" type="button" data-action="step" data-key="'+index+'"'+(index===step?' aria-current="step"':'')+'>'
     +'<span class="step-count">'+(done[index]&&step!==index?icon('check'):index+1)+'</span><span><strong>'+item.title+'</strong><small>'+item.caption+'</small></span></button>').join('');
-  const editors = [renderBasics,renderContext,renderProcess,renderResult,renderReflect,renderFinish];
+  const editors = [renderBasics,renderContext,renderProcess,renderProblem,renderSolve,renderResult,renderReflect,renderImprove,renderFinish];
   app.innerHTML = '<div class="project-bar"><h2 id="workspace-title" tabindex="-1">我的成果草稿</h2><div class="project-actions">'
     +'<select id="draft-picker" aria-label="切換成果草稿">'+selected+'</select>'+button('新增草稿','new',{icon:'plus',disabled:state.drafts.length>=maxDrafts})+button('管理','storage')+'</div></div>'
     +'<nav class="steps" aria-label="寫作步驟">'+tabs+'</nav><div class="workspace-grid"><section class="panel editor" aria-labelledby="editor-title">'
@@ -1192,6 +1338,8 @@ function refreshLive(){
   updateCounters();
   const body = document.getElementById('live-body');
   if(body) body.innerHTML = sectionHtml(d,step);
+  const box = document.getElementById('completion');
+  if(box) box.innerHTML = completionHtml(d);
   renderStatus();
 }
 
@@ -1202,7 +1350,8 @@ function card(item,index){
 }
 function renderCases(){
   app.innerHTML = '<section class="section-wrap"><div class="section-intro"><h2 tabindex="-1" id="cases-title">先看範例，再動手寫</h2><p>一份合格的課程學習成果有 5 個部分。下面 6 份範例都照這個順序寫，每一份都是用這個小幫手點選、填短句完成的。</p></div>'
-    +'<ol class="five-parts">'+fiveParts.map(([name,text],index)=>'<li><span class="five-num">'+(index+1)+'</span><strong>'+esc(name)+'</strong><p>'+esc(text)+'</p></li>').join('')+'</ol>'
+    +'<h3 class="block-title">好作品要看得到完整的學習循環</h3><ol class="chain cycle-intro">'+cycle.map(([name,text])=>'<li><div class="chain-item ok"><strong>'+esc(name)+'</strong><small>'+esc(text)+'</small></div></li>').join('')+'</ol>'
+    +'<h3 class="block-title">一份合格作品的 5 個部分</h3><ol class="five-parts">'+fiveParts.map(([name,text],index)=>'<li><span class="five-num">'+(index+1)+'</span><strong>'+esc(name)+'</strong><p>'+esc(text)+'</p></li>').join('')+'</ol>'
     +'<h3 class="block-title">常見錯誤，不要這樣做</h3><ul class="mistakes">'+mistakes.map(item=>'<li>'+icon('close')+'<span>'+esc(item)+'</span></li>').join('')+'</ul>'
     +'<h3 class="block-title">6 份範例作品 <small>人物和數字都是虛構的</small></h3><div class="case-grid">'+examples.map(card).join('')+'</div>'
     +guide('範例看完，換你寫','回到「寫作工作台」，選一份你真的做過、作業還留著的作品。每一步都會在黃色框顯示範例的寫法。')
@@ -1221,18 +1370,18 @@ function metaLine(d){
   return [[d.cls,d.name].map(text=>text.trim()).filter(Boolean).join(' '),courseName(d)?'課程：'+courseName(d):'',d.semester,filled(d.teacher)?'授課老師：'+d.teacher.trim():'',teamLabel(d)].filter(Boolean).join('｜');
 }
 function reportHtml(d){
-  const all = [genSummary(d),...[1,2,3,4].flatMap(index=>sectionParts(d,index))].join('');
+  const all = [genSummary(d),...reportSections.flatMap(([,parts])=>parts.flatMap(index=>sectionParts(d,index)))].join('');
   const evidence = d.evidence.filter(item=>filled(item.title)||filled(item.meaning)||item.image);
-  const section = index=>'<section><h2>'+sectionTitles[index]+'</h2>'+sectionParts(d,index).map(text=>'<p>'+rich(text)+'</p>').join('')
-    +(index===3&&evidence.length?evidence.map((item,order)=>'<figure>'+(item.image?'<img src="'+item.image+'" alt="'+esc(item.title||'佐證圖片')+'">':(d.sample?'<div class="ph">這裡放作品照片或掃描圖</div>':''))
-      +'<figcaption><strong>圖 '+(order+1)+(filled(item.title)?'｜'+esc(item.title.trim()):'')+'</strong>'+(filled(item.meaning)?'：'+esc(clause(item.meaning))+'。':'')+(filled(item.source)?'<span>（'+esc(clause(item.source))+'）</span>':'')+'</figcaption></figure>').join(''):'')+'</section>';
+  const figures = evidence.map((item,order)=>'<figure>'+(item.image?'<img src="'+item.image+'" alt="'+esc(item.title||'佐證圖片')+'">':(d.sample?'<div class="ph">這裡放作品照片或掃描圖</div>':''))
+    +'<figcaption><strong>圖 '+(order+1)+(filled(item.title)?'｜'+esc(item.title.trim()):'')+'</strong>'+(filled(item.meaning)?'：'+esc(clause(item.meaning))+'。':'')+(filled(item.source)?'<span>（'+esc(clause(item.source))+'）</span>':'')+'</figcaption></figure>').join('');
+  const section = ([heading,parts])=>'<section><h2>'+heading+'</h2>'+parts.flatMap(index=>sectionParts(d,index)).map(text=>'<p>'+rich(text)+'</p>').join('')+(parts.includes(resultStep)?figures:'')+'</section>';
   return '<article class="report">'+(d.sample?'<div class="example-stamp">示範作品｜人物和數字都是虛構的</div>':'')
     +(hasGap(all)||!filled(d.title)?'<div class="example-stamp gap-stamp">草稿｜黃色標記的地方還沒填</div>':'')
     +'<div class="report-kicker">課程學習成果｜'+esc(workTypes[d.workType]?.label ?? '作品')+'</div><h1>'+(filled(d.title)?esc(d.title.trim()):'<mark class="gap">作品題目</mark>')+'</h1>'
     +'<p class="report-meta">'+esc([schoolLine,metaLine(d)].filter(Boolean).join('｜'))+'</p>'
     +'<section class="abstract"><h2>作品摘要</h2><p>'+rich(genSummary(d))+'</p></section>'
-    +[1,2,3,4].map(section).join('')
-    +(filled(d.refs)?'<section><h2>五、參考資料與 AI 使用說明</h2><p>'+esc(d.refs.trim())+'</p></section>':'')+'</article>';
+    +reportSections.map(section).join('')
+    +(filled(d.refs)?'<section><h2>七、參考資料與 AI 使用說明</h2><p>'+esc(d.refs.trim())+'</p></section>':'')+'</article>';
 }
 function reportText(d){
   const blocks = [
@@ -1241,9 +1390,9 @@ function reportText(d){
     d.title.trim()||'〔作品題目〕',
     [schoolLine,metaLine(d)].filter(Boolean).join('｜'),
     '【作品摘要】\n'+plain(genSummary(d)),
-    ...[1,2,3,4].map(index=>sectionTitles[index]+'\n'+sectionParts(d,index).map(plain).join('\n')),
+    ...reportSections.map(([heading,parts])=>heading+'\n'+parts.flatMap(index=>sectionParts(d,index)).map(plain).join('\n')),
     ...d.evidence.filter(item=>filled(item.title)||filled(item.meaning)||item.image).map((item,index)=>'圖 '+(index+1)+'｜'+item.title.trim()+(filled(item.meaning)?'：'+clause(item.meaning)+'。':'')+(filled(item.source)?'（'+clause(item.source)+'）':'')+(item.image?'\n（圖片請看 PDF）':'')),
-    ...(filled(d.refs)?['五、參考資料與 AI 使用說明\n'+d.refs.trim()]:[]),
+    ...(filled(d.refs)?['七、參考資料與 AI 使用說明\n'+d.refs.trim()]:[]),
     '────────\n【上傳用 100 字簡述】（'+charLen(briefValue(d))+' 字）\n'+briefValue(d).trim()
   ];
   return blocks.join('\n\n')+'\n';
@@ -1387,7 +1536,7 @@ async function attachImage(input){
     item.image = data;
     original.updated = Date.now();
     const saved = save(false);
-    if(view==='workspace' && draft()===original && step===3) renderWorkspace();
+    if(view==='workspace' && draft()===original && step===resultStep) renderWorkspace();
     notify(saved?'圖片已放上。':'圖片已放在此頁，但儲存空間不足，請先備份。');
   } catch(error) {
     notify(error.message.includes('太大')?error.message:'圖片無法讀取，請換一張。');
@@ -1482,6 +1631,7 @@ function updateField(node){
   if(node.dataset.check){
     d.checks[node.dataset.check] = node.checked;
     save(true);
+    refreshLive();
   }
 }
 
