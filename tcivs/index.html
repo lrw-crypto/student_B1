@@ -352,6 +352,21 @@ mark.gap{background:#fff0b3;color:#755600;border-radius:4px;padding:0 4px;font-s
 .report .proc .ph{height:96px;margin:0}
 @media(max-width:690px){.kind-grid,.kind-explain,.browse-grid{grid-template-columns:minmax(0,1fr)}.report .proc.has-img{grid-template-columns:minmax(0,1fr)}.browse-controls .field{width:100%}.hero-art{left:38%}}
 @media print{.report .proc{border-color:#cfd9cf}.report .proc.has-img{grid-template-columns:minmax(0,1fr) 36%}.report .proc figure img{max-height:58mm!important}.report .course-line{font-size:12pt}}
+
+/* 第 6 步：段落改寫 */
+.edit-block{margin:12px 0 16px}
+.edit-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.edit-head .label{font-weight:700;font-size:14px}
+.tag.plain-tag{background:#eef1ee;color:#56685d}
+.edit-box{min-height:150px;font-size:15px;line-height:1.8;field-sizing:content}
+.edit-actions{display:flex;justify-content:flex-end;margin-top:4px}
+.edit-actions button[disabled]{opacity:.45;cursor:default}
+/* App 內建瀏覽器提醒 */
+.inapp-banner{display:flex;gap:10px;align-items:flex-start;background:#fff4dc;color:#5c3d0c;border-bottom:1px solid #f0d49a;padding:10px 16px;font-size:14px;line-height:1.6}
+.inapp-banner svg{flex:none;width:18px;height:18px;margin-top:3px}
+.inapp-banner p{margin:0}
+.inapp-banner a{color:#7a3e00;font-weight:700;text-decoration:underline;margin-left:4px}
+@media print{.inapp-banner{display:none!important}}
 </style>
 </head>
 <body>
@@ -494,7 +509,7 @@ const schools = {
     name:'台中高工',full:'臺中市立臺中工業高級中等學校',
     basis:'依《臺中市立臺中工業高級中等學校課程計畫書》（115 學年度入學學生適用，115 年 1 月 19 日備查公告）各科「教學科目與學分(節)數表」（表 6-1-1 至 6-1-13）整理。',
     cohortNote:'科目依台中高工 115 學年度入學的課程計畫書整理，只能從清單點選。',
-    link:sources.tcivsPlan,complete:true,
+    link:sources.tcivsPlan,planSize:'約 8MB',complete:true,
     depts:{
       '機械科':dept('機械群',
         {D:[...MECH_LAB,'電腦輔助設計實習','數值控制機械實習','電腦輔助製造實習','綜合機械加工實習'],S:['專題實作','車床與銑床實習','氣液壓實習','進階車床與銑床實習','精密量測實習'],E:['車床實習','銑床及磨床實習','自動化實習','進階電腦輔助製造實習','進階機械加工實習','綜合機械實習']},
@@ -679,7 +694,8 @@ const resultKinds = {
   surprise:{label:'結果和我想的不一樣',before:'我原本以為',after:'結果卻是',pb:'例如：多配幾次就會變快',pa:'例如：先規劃節點，才是變快的關鍵'}
 };
 const skillsList = ['實作技能','識圖與規劃','工具與儀器使用','故障排除','工作安全','程式設計','資料整理與分析','細心與檢查','解決問題','時間管理','團隊合作','溝通表達','自主學習','創意設計','外語運用'];
-const nextList = ['考取相關證照','用在專題實作','準備統測','參加技藝競賽','教給同學或學弟妹','應用在生活中','和想讀的科系連結'];
+const nextList = ['考取相關證照','把學到的用在專題實作','準備統測','參加技藝競賽','教同學或學弟妹','把學到的用在生活中','為想讀的科系做準備'];
+const nextRename = {'用在專題實作':'把學到的用在專題實作','教給同學或學弟妹':'教同學或學弟妹','應用在生活中':'把學到的用在生活中','和想讀的科系連結':'為想讀的科系做準備'};
 const rolesList = ['配線或組裝','寫程式','繪圖或設計','量測與記錄','測試與除錯','拍照或錄影','找資料','做簡報或海報','上台報告','寫報告文字'];
 const teacherGaveList = ['題目或圖面','示範操作','器材或場地','參考資料或影片','評分標準'];
 const titlePatterns = {
@@ -740,7 +756,7 @@ const allExamples = [
     evidence:[{kind:'作品照片或掃描',title:'第一次與多次練習後的配線',source:'我自己拍的',meaning:'兩張照片並排，可以看出整線後線路更整齊'}],
     skills:['故障排除','細心與檢查','工作安全'],skillExample:'我自己設計了一張測試表，每送電一次就記下哪個指示燈該亮',
     selfBefore:'配完線就急著送電，出錯了也不知道從哪裡查起',selfAfter:'會先對照電路圖、照步驟檢查，確認沒問題才送電',
-    next:['考取相關證照','用在專題實作'],nextText:'把測試表整理好，準備報考工業配線丙級技術士'
+    next:['考取相關證照','把學到的用在專題實作'],nextText:'把測試表整理好，準備報考工業配線丙級技術士'
   },
   {
     icon:'wifi',tag:'台中高工電機科・B1',cls:'電機科二年級',name:'示例同學',
@@ -757,7 +773,7 @@ const allExamples = [
     evidence:[{kind:'作品照片或掃描',title:'各種天氣的顯示狀態',source:'我自己拍的',meaning:'三張照片分別是晴天、陰天和雨天的畫面'}],
     skills:['程式設計','解決問題','自主學習'],skillExample:'每次卡關，我都先查錯誤訊息，再自己改程式測試',
     selfBefore:'覺得程式和電路是兩件分開的事',selfAfter:'會把生活中的不方便變成題目，用電路加程式解決',
-    next:['用在專題實作'],nextText:'高三專題想加上下雨時自動提醒的功能'
+    next:['把學到的用在專題實作'],nextText:'高三專題想加上下雨時自動提醒的功能'
   },
   {
     icon:'chip',tag:'台中高工控制科・B1',cls:'控制科二年級',name:'示例同學',
@@ -859,7 +875,7 @@ const allExamples = [
     evidence:[{kind:'程式或畫面截圖',title:'程式執行畫面',source:'我自己做的',meaning:'畫面顯示輸入 30 筆成績後算出的平均和及格率'}],
     skills:['程式設計','故障排除','資料整理與分析'],skillExample:'我做了邊界值測試表，每改一次程式就測一次',
     selfBefore:'程式能跑就以為是對的',selfAfter:'會用手算和邊界值檢查結果',
-    next:['用在專題實作'],nextText:'專題想做一個社團收支的記帳程式'
+    next:['把學到的用在專題實作'],nextText:'專題想做一個社團收支的記帳程式'
   },
   {
     icon:'cart',tag:'草屯商工商業經營科・B1',cls:'商業經營科二年級',name:'示例同學',
@@ -876,7 +892,7 @@ const allExamples = [
     evidence:[{kind:'表格或圖表',title:'兩次試營運結帳時間比較圖',source:'小組製作，數據由我負責記錄',meaning:'長條圖比較四個步驟在調整前後的平均秒數'}],
     skills:['資料整理與分析','團隊合作','解決問題'],skillExample:'我設計了分欄計時表，讓組員可以一起記錄',
     selfBefore:'覺得排隊就是人手不夠',selfAfter:'會先找出流程中最慢的地方再改',
-    next:['用在專題實作'],nextText:'專題想研究學校合作社尖峰時段的動線'
+    next:['把學到的用在專題實作'],nextText:'專題想研究學校合作社尖峰時段的動線'
   },
   {
     icon:'mic',tag:'草屯商工應用英語科・B1',cls:'應用英語科二年級',name:'示例同學',
@@ -893,7 +909,7 @@ const allExamples = [
     evidence:[{kind:'作品照片或掃描',title:'正式簡報影片截圖',source:'同學幫我拍的',meaning:'可以看出我面向聽眾說明，而不是回頭看投影片'}],
     skills:['外語運用','溝通表達','自主學習'],skillExample:'我每天錄音比較發音，三週後不用看小卡也能講',
     selfBefore:'覺得英文簡報就是把稿子背起來',selfAfter:'會用關鍵字提醒自己，用自己的話講',
-    next:['和想讀的科系連結'],nextText:'想用英文介紹家鄉的觀光景點，準備升學面試'
+    next:['為想讀的科系做準備'],nextText:'想用英文介紹家鄉的觀光景點，準備升學面試'
   },
   {
     icon:'car',tag:'台中高工汽車科・B1',cls:'汽車科二年級',name:'示例同學',
@@ -927,7 +943,7 @@ const allExamples = [
     evidence:[{kind:'作品照片或掃描',title:'第一版與第二版海報',source:'我自己做的',meaning:'兩版並排，可以看出標題放大、字數減少'}],
     skills:['創意設計','溝通表達','解決問題'],skillExample:'我在走廊實地測試字重，用觀看距離決定字體',
     selfBefore:'覺得資訊放越多越完整',selfAfter:'會先想讀者第一眼要看到什麼',
-    next:['用在專題實作'],nextText:'專題想為學校社團設計一套統一的海報版型'
+    next:['把學到的用在專題實作'],nextText:'專題想為學校社團設計一套統一的海報版型'
   }
 ];
 
@@ -980,6 +996,11 @@ const steps = [
 ];
 const sectionTitles = ['','一、學習動機與課程介紹','二、學習歷程','三、學習成果','四、心得與反思'];
 const storageKey = 'course-portfolio-b1b2-'+(FIXED||'all')+'-v1';
+/* 每個欄位的最少字數（避免只寫一兩個字就算完成） */
+const MIN = {situation:6,question:6,concept:4,before:4,after:4,resultText:6,skillExample:6,selfBefore:4,selfAfter:4,nextText:6,unit:2,learn:6,did:6,problemText:6,solveText:6,improve:6};
+/* 第 6 步可以直接改寫的段落 */
+const EDIT_FIELDS = ['summary','context','result','reflect'];
+const EDIT_INDEX = {1:'context',3:'result',4:'reflect'};
 if(FIXED) steps[0].lead = '先選科別，再決定這份是 B1 實習科目還是 B2 其他課程，最後點選課程計畫書裡的科目。';
 const minProcesses = 3;
 const maxProcesses = 6;
@@ -1143,7 +1164,7 @@ function courseHeading(d){
 function labels(d){
   return d.kind==='b2'
     ? {learn:'學習重點：',learnHint:'這個階段在學什麼',solve:'我的調整',improve:'這一階段的收穫：',improveHint:'你學到或改變了什麼',photo:'學習佐證',photoHint:'筆記、作業、考卷或成績表'}
-    : {learn:'課程介紹：本單元主要學習',learnHint:'這個單元在學什麼',solve:'解決方法',improve:'未來可改進方向：',improveHint:'下一次怎麼做會更好',photo:'我的完成品',photoHint:'完成品、配線、工件、程式畫面'};
+    : {learn:'課程介紹：',learnHint:'這個單元在學什麼',solve:'解決方法',improve:'未來可改進方向：',improveHint:'下一次怎麼做會更好',photo:'我的完成品',photoHint:'完成品、配線、工件、程式畫面'};
 }
 function roleList(d){
   return [...d.roles,...(clause(d.roleText)?[clause(d.roleText)]:[])];
@@ -1186,6 +1207,7 @@ function cleanDraft(data){
   for(const key of singleFields.filter(key=>!['school','dept','kind','subject'].includes(key))){
     if(!choices(key,result).some(([value])=>value===result[key])) result[key] = '';
   }
+  if(Array.isArray(item.next)) item.next = item.next.map(value=>nextRename[value] ?? value);
   for(const key of multiFields){
     const allowed = new Set(choices(key,result).map(([value])=>value));
     result[key] = Array.isArray(item[key]) ? [...new Set(item[key].filter(value=>allowed.has(value)))].slice(0,multiMax[key]) : [];
@@ -1199,6 +1221,7 @@ function cleanDraft(data){
   while(result.processes.length < minProcesses) result.processes.push(cleanProcess());
   result.evidence = Array.isArray(item.evidence) ? item.evidence.filter(plainObject).slice(0,maxEvidence).map(cleanEvidence) : [];
   result.checks = Object.fromEntries(checkItems.map(([key]) => [key,item.checks?.[key] === true]));
+  result.edits = Object.fromEntries(EDIT_FIELDS.map(key=>[key,cleanText(item.edits?.[key])]));
   return result;
 }
 function readState(){
@@ -1221,14 +1244,103 @@ function draft(){
 function save(changed){
   if(changed) draft().updated = Date.now();
   try {
-    localStorage.setItem(storageKey,JSON.stringify(state));
+    writeLocal();
     storageOK = true;
   } catch {
     storageOK = false;
   }
+  syncImages();
   renderStatus();
   return storageOK;
 }
+/* ---------- 照片存在 IndexedDB，localStorage 只放文字（同一個網域的 localStorage 只有約 5MB） ---------- */
+const storedImages = new Map();
+let imageDB = null;
+let imagesReady = false;
+let imageSync = Promise.resolve();
+function imageKey(d,item){
+  return storageKey+'|'+d.id+'|'+item.id;
+}
+function openImageDB(){
+  return new Promise(resolve=>{
+    try {
+      const request = indexedDB.open('course-portfolio-images',1);
+      request.onupgradeneeded = ()=>request.result.createObjectStore('images');
+      request.onsuccess = ()=>resolve(request.result);
+      request.onerror = ()=>resolve(null);
+      request.onblocked = ()=>resolve(null);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+function idbRun(mode,work){
+  return new Promise((resolve,reject)=>{
+    const tx = imageDB.transaction('images',mode);
+    const requests = work(tx.objectStore('images'));
+    tx.oncomplete = ()=>resolve(Array.isArray(requests) ? requests.map(item=>item.result) : requests?.result);
+    tx.onerror = tx.onabort = ()=>reject(tx.error);
+  });
+}
+function stripImage(d,item){
+  return item.image && imagesReady && storedImages.get(imageKey(d,item))===item.image ? {...item,image:''} : item;
+}
+function writeLocal(){
+  const copy = {active:state.active,drafts:state.drafts.map(d=>({...d,processes:d.processes.map(p=>stripImage(d,p)),evidence:d.evidence.map(e=>stripImage(d,e))}))};
+  localStorage.setItem(storageKey,JSON.stringify(copy));
+}
+function syncImages(){
+  if(!imageDB || !imagesReady) return imageSync;
+  imageSync = imageSync.then(async ()=>{
+    const want = new Map();
+    for(const d of state.drafts) for(const item of [...d.processes,...d.evidence]) if(item.image) want.set(imageKey(d,item),item.image);
+    const puts = [...want].filter(([key,image])=>storedImages.get(key)!==image);
+    const removes = [...storedImages.keys()].filter(key=>!want.has(key));
+    if(!puts.length && !removes.length) return;
+    try {
+      await idbRun('readwrite',store=>{
+        for(const [key,image] of puts) store.put(image,key);
+        for(const key of removes) store.delete(key);
+      });
+      for(const [key,image] of puts) storedImages.set(key,image);
+      for(const key of removes) storedImages.delete(key);
+    } catch {
+      return;
+    }
+    try {
+      writeLocal();
+      storageOK = true;
+    } catch {
+      storageOK = false;
+    }
+    renderStatus();
+  });
+  return imageSync;
+}
+async function initImages(){
+  const loadedOK = storageOK;
+  imageDB = await openImageDB();
+  if(!imageDB) return;
+  try {
+    const range = IDBKeyRange.bound(storageKey+'|',storageKey+'|￿');
+    const [keys,values] = await idbRun('readonly',store=>[store.getAllKeys(range),store.getAll(range)]);
+    keys.forEach((key,index)=>storedImages.set(key,values[index]));
+  } catch {
+    imageDB = null;
+    return;
+  }
+  let restored = 0;
+  for(const d of state.drafts) for(const item of [...d.processes,...d.evidence]){
+    const saved = storedImages.get(imageKey(d,item));
+    if(!item.image && imageData(saved)){ item.image = saved; restored++; }
+  }
+  /* 讀不到文字草稿時，不要清掉照片 */
+  if(!loadedOK) for(const key of storedImages.keys()) storedImages.delete(key);
+  imagesReady = true;
+  await syncImages();
+  if(restored && view==='workspace' && [2,3,5].includes(step)) renderWorkspace();
+}
+
 function draftName(d){
   const name = d.title.trim() || d.subject || '未命名草稿';
   return (d.sample?'［示範］':'')+(kinds[d.kind]?kinds[d.kind].code+'｜':'')+name;
@@ -1248,12 +1360,29 @@ function makeTitle(d){
   return pattern.make(clause(d.titleA),clause(d.titleB),d.subject);
 }
 
+/* ---------- 字數下限、句型變化 ---------- */
+function enough(value,key){
+  return charLen(clause(value)) >= (MIN[key] ?? 1);
+}
+function variant(d,n=3){
+  let hash = 7;
+  for(const c of String(d.id)) hash = (hash*31+c.charCodeAt(0))>>>0;
+  return hash%n;
+}
+function joinSkills(items,hint){
+  return items.length ? items.join('、') : gap(hint);
+}
+function nextPhrase(d){
+  if(!d.next.length) return gap('選擇下一步');
+  return d.next[0]+(d.next[1]?'，也想'+d.next[1]:'');
+}
+
 /* ---------- 學習歷程 ---------- */
 function processHasContent(p){
   return processFields.some(key=>filled(p[key])) || Boolean(p.problem || p.solve || p.image);
 }
 function processComplete(p){
-  return ['unit','learn','did','problemText','solveText','improve'].every(key=>filled(p[key])) && Boolean(p.problem) && Boolean(p.solve);
+  return ['unit','learn','did','problemText','solveText','improve'].every(key=>enough(p[key],key)) && Boolean(p.problem) && Boolean(p.solve);
 }
 function activeProcesses(d){
   return d.processes.filter(processHasContent);
@@ -1291,8 +1420,20 @@ function genContext(d){
   const where = d.dept ? (schoolOf(d).name+d.dept) : gap('學校科別');
   const procs = activeProcesses(d);
   const unitNames = procs.map(p=>'「'+val(bare(p.unit),'單元')+'」');
-  const second = '這份成果來自我在'+val(d.semester,'學期')+'修習的「'+val(d.subject,'科目')+'」（'+where+(info?'・'+info.tag+info.category:'')+'）。這門課的重點是「'+val(bare(d.concept),'這門課的重點')+'」。'
-    +(procs.length>=minProcesses ? '以下用 '+procs.length+' 個學習歷程，依時間順序記錄'+list(unitNames)+'的學習過程。' : gap('在第 3 步寫至少 3 個學習歷程'));
+  const v = variant(d);
+  const subj = val(d.subject,'科目'), sem = val(d.semester,'學期'), con = val(bare(d.concept),'這門課的重點');
+  const tagText = where+(info?'・'+info.tag+info.category:'');
+  const intro = [
+    '這份成果來自我在'+sem+'修習的「'+subj+'」（'+tagText+'）。這門課的重點是「'+con+'」。',
+    sem+'，我修習「'+subj+'」（'+tagText+'），這門課的重點是「'+con+'」。',
+    '我選的是'+sem+'修習的「'+subj+'」（'+tagText+'），課程重點在「'+con+'」。'
+  ][v];
+  const units = list(unitNames);
+  const second = intro+(procs.length>=minProcesses ? [
+    '以下用 '+procs.length+' 個學習歷程，依時間順序記錄'+units+'的學習過程。',
+    '我把這段學習整理成 '+procs.length+' 個歷程：'+units+'，依照時間先後排列。',
+    '下面依序記錄 '+procs.length+' 個學習歷程：'+units+'。'
+  ][v] : gap('在第 3 步寫至少 3 個學習歷程'));
   const given = d.teacherGave.length ? '老師提供了'+list(d.teacherGave)+'，' : '';
   let third;
   if(d.team==='group') third = '這是 '+(d.groupSize||gap('人數'))+' 人的小組作品。'+given+'我負責'+listOr(roleList(d),'選你負責的工作')+'。';
@@ -1300,27 +1441,37 @@ function genContext(d){
   else third = gap('選擇個人或小組作品');
   return [first,second,third];
 }
-function evidenceCount(d){
-  return d.processes.filter(p=>p.image).length + d.evidence.filter(completeEvidence).length;
+function photoCount(d){
+  return d.processes.filter(p=>p.image || (d.sample && filled(p.caption))).length + d.evidence.filter(e=>e.image || (d.sample && completeEvidence(e))).length;
+}
+function recordCount(d){
+  return d.sample ? 0 : d.evidence.filter(e=>completeEvidence(e) && !e.image).length;
+}
+function evidenceOK(d){
+  return d.kind==='b1' ? photoCount(d)>0 : photoCount(d)+recordCount(d)>0;
 }
 function genResult(d){
   const kind = resultKinds[d.resultKind];
   let first;
   if(!kind) first = gap('選擇成果的樣子');
-  else if(d.resultKind==='number') first = '比較前後的紀錄：一開始，'+val(d.before,kind.before)+'；練習之後，'+val(d.after,kind.after)+'。';
-  else if(d.resultKind==='compare') first = '第一次的時候，'+val(d.before,kind.before)+'；到了最後一次，'+val(d.after,kind.after)+'。';
+  else if(d.resultKind==='number') first = '改善前：'+val(d.before,kind.before)+'。改善後：'+val(d.after,kind.after)+'。';
+  else if(d.resultKind==='compare') first = '剛開始：'+val(d.before,kind.before)+'。到最後：'+val(d.after,kind.after)+'。';
   else if(d.resultKind==='product') first = '我完成的作品是'+val(d.after,kind.after)+'。';
   else if(d.resultKind==='cert') first = '透過這門課的練習，我取得了「'+val(bare(d.after),kind.after)+'」。';
   else if(d.resultKind==='feedback') first = '老師或同學給我的回饋是：'+val(d.after,kind.after)+'。';
   else first = '我原本以為'+val(d.before,kind.before)+'，結果卻是'+val(d.after,kind.after)+'。';
-  const count = evidenceCount(d);
-  return [first,'我的發現：'+val(d.resultText,'最重要的結果')+'。',count?'本份成果附上 '+count+' 張照片或紀錄，讓讀者看到我的完成品和原始紀錄。':gap('在學習歷程或這一步放上至少一張照片或紀錄')];
+  const photos = photoCount(d), records = recordCount(d);
+  const last = evidenceOK(d)
+    ? '本份成果附上'+[photos?' '+photos+' 張照片':'',records?' '+records+' 項紀錄':''].filter(Boolean).join('和')+'，讓讀者看到我的'+(d.kind==='b2'?'學習過程':'完成品')+'和原始紀錄。'
+    : gap(d.kind==='b2'?'放上至少一張照片或一項紀錄':'B1 至少要放一張完成品照片（學習歷程或第 4 步都可以）');
+  return [first,'我的發現：'+val(d.resultText,'最重要的結果')+'。',last];
 }
 function genReflect(d){
+  const skills = joinSkills(d.skills,'選擇能力'), example = val(d.skillExample,'舉一個例子');
   return [
-    '這次我最大的收穫，是學到'+listOr(d.skills,'選擇能力')+'的能力。例如：'+val(d.skillExample,'舉一個例子')+'。',
+    ['這次我最大的收穫，是學到'+skills+'的能力。例如：'+example+'。','回頭看這段學習，我最明顯的成長是'+skills+'的能力。像是'+example+'。','這門課讓我練到'+skills+'的能力。最具體的例子是：'+example+'。'][variant(d)],
     '以前的我'+val(d.selfBefore,'以前的你')+'；現在的我'+val(d.selfAfter,'現在的你')+'。',
-    '接下來，我想'+listOr(d.next,'選擇下一步')+'。具體來說，'+val(d.nextText,'具體想做什麼')+'。'
+    '接下來，我想'+nextPhrase(d)+'。具體來說，'+val(d.nextText,'具體想做什麼')+'。'
   ];
 }
 function genSummary(d){
@@ -1332,29 +1483,43 @@ function genSummary(d){
     +'我想弄清楚「'+val(d.question,'你的問題')+'？」，整理了 '+(procs.length||gap('3'))+' 個學習歷程：'+units+'。'
     +(first ? '過程中遇到'+clause(first.problemText)+'，我用「'+(solves[first.solve] ?? gap('解決方法'))+'」的方式解決。' : gap('學習歷程中的困難與解決'))
     +'結果：'+val(d.resultText,'最重要的結果')+'。'
-    +'這次我學到'+listOr(d.skills,'能力')+'的能力，現在的我'+val(d.selfAfter,'現在的你')+'。';
+    +'這次我學到'+joinSkills(d.skills,'能力')+'的能力，現在的我'+val(d.selfAfter,'現在的你')+'。';
 }
 function genBrief(d){
   const subject = d.subject, result = clause(d.resultText);
   const procs = activeProcesses(d).filter(p=>clause(p.unit));
-  const units = list(procs.slice(0,3).map(p=>bare(p.unit)));
-  const skills = list(d.skills.slice(0,2));
+  const units = procs.slice(0,3).map(p=>bare(p.unit)).join('／');
+  const skills = d.skills.slice(0,2).join('、');
   if(!subject || !procs.length || !skills) return '';
   const n = procs.length;
   const options = [
-    result ? '在「'+subject+'」課，我完成 '+n+' 個學習歷程（'+units+'），'+result+'。我學到'+skills+'的能力。' : '',
-    result ? '在「'+subject+'」課，我透過 '+n+' 個學習歷程，'+result+'。我學到'+skills+'的能力。' : '',
-    result ? '「'+subject+'」課：'+result+'。我學到'+skills+'的能力。' : '',
+    result ? '在「'+subject+'」課，我完成 '+n+' 個學習歷程（'+units+'）。成果：'+result+'。我學到'+skills+'的能力。' : '',
+    result ? '在「'+subject+'」課完成 '+n+' 個學習歷程。成果：'+result+'。我學到'+skills+'的能力。' : '',
+    result ? '「'+subject+'」課成果：'+result+'。我學到'+skills+'的能力。' : '',
     '在「'+subject+'」課，我完成 '+n+' 個學習歷程（'+units+'），學到'+skills+'的能力。',
-    '「'+subject+'」課：我完成 '+n+' 個學習歷程，學到'+skills+'的能力。'
+    '「'+subject+'」課：完成 '+n+' 個學習歷程，學到'+skills+'的能力。'
   ].filter(Boolean);
   return options.find(text=>charLen(text)<=100) ?? options[options.length-1];
 }
 function briefValue(d){
   return d.briefEdited ? d.brief : genBrief(d);
 }
-function sectionParts(d,index){
+function fromPlain(text){
+  return String(text ?? '').replace(/〔([^〕]*)〕/g,'⟦$1⟧');
+}
+function autoParts(d,index){
   return [[],genContext,null,genResult,genReflect][index]?.(d) ?? [];
+}
+function autoText(d,key){
+  return key==='summary' ? plain(genSummary(d)) : autoParts(d,{context:1,result:3,reflect:4}[key]).map(plain).join('\n');
+}
+function sectionParts(d,index){
+  const key = EDIT_INDEX[index];
+  if(key && filled(d.edits[key])) return fromPlain(d.edits[key]).split(/\n+/).map(text=>text.trim()).filter(Boolean);
+  return autoParts(d,index);
+}
+function summaryText(d){
+  return filled(d.edits.summary) ? fromPlain(d.edits.summary.trim()) : genSummary(d);
 }
 function headHtml(d){
   return '<p class="live-meta">'+esc(kindLabel(d)||'B1 或 B2 會顯示在這裡')+'</p>'
@@ -1377,10 +1542,10 @@ function completeEvidence(item){
 function stepDone(d){
   return [
     Boolean(d.school && d.dept && d.kind && d.subject) && filled(d.semester) && Boolean(d.workType) && Boolean(d.team) && (d.team!=='group' || (filled(d.groupSize) && roleList(d).length>0)) && filled(d.title),
-    Boolean(d.motive) && filled(d.situation) && filled(d.question) && filled(d.concept),
+    Boolean(d.motive) && enough(d.situation,'situation') && enough(d.question,'question') && enough(d.concept,'concept'),
     processesDone(d),
-    Boolean(d.resultKind) && filled(d.after) && (!needsBefore(d) || filled(d.before)) && filled(d.resultText) && evidenceCount(d)>0,
-    d.skills.length>0 && filled(d.skillExample) && filled(d.selfBefore) && filled(d.selfAfter) && d.next.length>0 && filled(d.nextText),
+    Boolean(d.resultKind) && enough(d.after,'after') && (!needsBefore(d) || enough(d.before,'before')) && enough(d.resultText,'resultText') && evidenceOK(d),
+    d.skills.length>0 && enough(d.skillExample,'skillExample') && enough(d.selfBefore,'selfBefore') && enough(d.selfAfter,'selfAfter') && d.next.length>0 && enough(d.nextText,'nextText'),
     checkItems.every(([key])=>d.checks[key]) && charLen(briefValue(d).trim())>0 && charLen(briefValue(d))<=100
   ];
 }
@@ -1388,7 +1553,7 @@ function elements(d){
   const done = stepDone(d);
   return [
     ['標題與姓名',filled(d.title)&&filled(d.name)&&Boolean(d.subject),0],
-    ['作品摘要',!hasGap(genSummary(d)),5],
+    ['作品摘要',!hasGap(summaryText(d)),5],
     ['作品脈絡',done[0]&&done[1],1],
     ['學習歷程與成果',done[2]&&done[3],2],
     ['心得反思',done[4],4]
@@ -1401,7 +1566,9 @@ function missing(d){
   const complete = d.processes.filter(processComplete).length;
   if(complete<minProcesses) messages.push('學習歷程目前完成 '+complete+' 個，至少要 '+minProcesses+' 個。');
   if(!filled(d.name)) messages.push('在第 1 步填上姓名，報告最上面要有「標題與姓名」。');
-  if(!evidenceCount(d)) messages.push('至少放一張完成品照片或紀錄（在學習歷程或第 4 步都可以）。');
+  if(!evidenceOK(d)) messages.push(d.kind==='b2' ? '至少放一張照片或一項紀錄（在學習歷程或第 4 步都可以）。' : 'B1 至少要放一張完成品照片（在學習歷程或第 4 步都可以）。');
+  if(EDIT_FIELDS.some(key=>/〔[^〕]*〕/.test(d.edits[key]))) messages.push('你在第 6 步改寫的段落裡還有〔 〕空格，記得補上或刪掉。');
+  if(pdfEstimateMB(d)>3.5) messages.push('照片加起來太大，存成 PDF 可能超過 4MB，請刪掉幾張照片。');
   if(charLen(briefValue(d))>100) messages.push('100 字簡述超過字數，請刪短一點。');
   if(d.sample) messages.push('這是示範草稿。請按「新增草稿」，寫你自己真的做過的作品。');
   return messages;
@@ -1447,6 +1614,9 @@ function chips(fieldName,d,labelId){
   const multi = Object.hasOwn(multiMax,fieldName);
   return '<div class="chips" role="group" aria-labelledby="'+labelId+'">'+chipButtons(fieldName,choices(fieldName,d),d[fieldName],multi)+'</div>'+(multi?'<p class="chip-note">可以選 1～'+multiMax[fieldName]+' 個</p>':'');
 }
+function countSpan(key,opts,minKey){
+  return '<span class="count" data-count="'+esc(key)+'" data-suggest="'+(opts.suggest??40)+'" data-min="'+(MIN[minKey] ?? 0)+'"></span>';
+}
 function inputBox(attrs,value,opts){
   const max = opts.max ?? 60;
   return max>=50
@@ -1456,12 +1626,12 @@ function inputBox(attrs,value,opts){
 function shortInput(id,label,d,opts={}){
   return '<label class="short"><span class="label">'+esc(label)+(opts.optional?'<span class="optional">選填</span>':'')+'</span><span class="short-row">'+(opts.prefix?'<span class="prefix">'+esc(opts.prefix)+'</span>':'')
     +inputBox('id="f-'+id+'" data-field="'+id+'"',d[id],opts)
-    +'<span class="count" data-count="'+id+'" data-suggest="'+(opts.suggest??40)+'"></span></span></label>';
+    +countSpan(id,opts,id)+'</span></label>';
 }
 function processInput(p,key,label,opts={}){
   return '<label class="short"><span class="label">'+esc(label)+(opts.optional?'<span class="optional">選填</span>':'')+'</span><span class="short-row">'
     +inputBox('id="p-'+p.id+'-'+key+'" data-p-field="'+key+'"',p[key],opts)
-    +'<span class="count" data-count="p|'+p.id+'|'+key+'" data-suggest="'+(opts.suggest??40)+'"></span></span></label>';
+    +countSpan('p|'+p.id+'|'+key,opts,key)+'</span></label>';
 }
 function sub(label,body,id){
   return '<div class="sub-q"><span class="label" id="'+id+'">'+esc(label)+'</span>'+body+'</div>';
@@ -1483,9 +1653,13 @@ function refBar(d){
   return '<div class="ref-bar">'+icon('bulb')+'<label for="ref-select">黃色框是範例，照著它的寫法就好。目前參考：</label><select id="ref-select" data-field="ref">'
     +examples.map((item,index)=>'<option value="'+index+'"'+(index===refIndex(d)?' selected':'')+'>'+esc(item.tag+'｜'+item.subject)+'</option>').join('')+'</select></div>';
 }
+function editedNote(d){
+  const key = EDIT_INDEX[step];
+  return key && filled(d.edits[key]) ? guide('這一段已經在第 6 步改寫過','報告會用你改寫的版本。前面步驟再修改，不會自動帶進改寫版；要改回自動產生，請到第 6 步按「恢復自動產生」。','pencil') : '';
+}
 function livePreview(d,ex){
   return '<section class="live" aria-labelledby="live-title"><h3 id="live-title">'+icon('pencil')+(step===0?'報告最上面會這樣顯示':'自動組成的段落（會放進你的報告）')+'</h3>'
-    +'<div class="live-body" id="live-body">'+sectionHtml(d,step)+'</div>'
+    +editedNote(d)+'<div class="live-body" id="live-body">'+sectionHtml(d,step)+'</div>'
     +'<p class="live-note">'+(step===0?'':'黃色的字是還沒填的地方。')+'不用自己寫長文，系統會幫你把選項和短句接成段落。</p>'
     +'<details class="ex-full"><summary>看範例的這一段</summary><div>'+sectionHtml(ex,step)+'</div></details></section>';
 }
@@ -1559,7 +1733,7 @@ function processCard(d,ex,p,index){
   const exP = ex.processes[index];
   const hints = unitHints(d);
   const ok = processComplete(p);
-  const status = ok ? '<span class="proc-state ok">'+icon('check')+'完成</span>' : (processHasContent(p)?'<span class="proc-state">還有空格</span>':'<span class="proc-state">還沒寫</span>');
+  const status = ok ? '<span class="proc-state ok">'+icon('check')+'完成</span>' : (processHasContent(p)?'<span class="proc-state">還有空格或字數不夠</span>':'<span class="proc-state">還沒寫</span>');
   const hintBox = hints.length ? '<span class="hint-label">點一下帶入「'+esc(d.subject)+'」的課綱單元，或照老師的講義填寫：</span><div class="unit-hints">'+hints.map(item=>'<button type="button" class="chip small" data-action="p-unit" data-value="'+esc(item)+'">'+esc(item)+'</button>').join('')+'</div>' : '';
   const exText = exP ? '學習歷程 '+(index+1)+'｜'+exP.unit+'\n'+processParas(ex,exP).join('\n') : '';
   return '<article class="proc-card'+(ok?' ok':'')+'" data-process="'+esc(p.id)+'" aria-labelledby="ph-'+esc(p.id)+'">'
@@ -1575,7 +1749,7 @@ function processCard(d,ex,p,index){
     +processInput(p,'improve',d.kind==='b2'?'這一階段的收穫':'未來可改進方向（下次怎麼做會更好）',{placeholder:'例如：'+(exP?.improve??''),max:70,suggest:40})
     +'<div class="proc-photo">'+(p.image?'<img class="thumb" src="'+p.image+'" alt="'+esc(p.caption||L.photo)+'">':'<div class="thumb-empty">'+icon('evidence')+'<span>'+esc(L.photo)+'</span></div>')
     +'<div><label class="btn" tabindex="0" data-image-label>'+icon('evidence')+(p.image?'換一張照片':'放上'+L.photo+'照片')+'<input hidden type="file" data-image accept="image/png,image/jpeg,image/webp"></label>'
-    +(p.image?' '+button('移除照片','p-remove-image',{cls:'plain'}):'')+'<span class="hint">選填。'+esc(L.photoHint)+'，會自動縮小。</span></div>'
+    +(p.image?' '+button('移除照片','p-remove-image',{cls:'plain'}):'')+'<span class="hint">'+(d.kind==='b2'?'選填。':'B1 整份至少要有一張照片。')+esc(L.photoHint)+'，會自動縮小。</span></div>'
     +processInput(p,'caption','照片說明',{optional:true,placeholder:'例如：'+(exP?.caption??''),max:30,suggest:18})+'</div>'
     +(index>=minProcesses?'<div class="proc-actions">'+button('刪除這個學習歷程','remove-process',{cls:'plain danger'})+'</div>':'')
     +exampleBox(exText)
@@ -1638,19 +1812,40 @@ function renderFinish(d){
     +'<div class="five">'+parts.map(([label,ok,target],index)=>'<button type="button" class="five-item'+(ok?' ok':'')+'" data-action="step" data-key="'+target+'"><span class="five-num">'+(ok?icon('check'):index+1)+'</span><strong>'+label+'</strong><small>'+(ok?'完成':'待補，點我回去寫')+'</small></button>').join('')+'</div>'
     +(notes.length?'<div class="review"><h3>還可以補強的地方</h3><ul class="review-notes">'+notes.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul></div>':guide('五個部分都完成了','可以預覽報告，存成 PDF 後上傳。'))
     +(d.kind?guide('上傳時選這一類',kindLabel(d)+'。'+(d.kind==='b1'?'四技二專甄選入學第二階段一定會採計這一類，建議至少準備一件。':'可以呈現你在專業科目或一般科目的學習方法與進步。'),'list'):'')
-    +question('q5-1',1,'作品摘要（自動產生）','摘要會放在報告最前面，教授通常先看這裡。想改內容，就回到前面的步驟修改。','<p class="summary-text">'+rich(genSummary(d))+'</p>','')
+    +question('q5-1',1,'作品摘要','摘要會放在報告最前面，教授通常先看這裡。系統已經組好，你可以直接改寫成自己的話。',editBox(d,'summary','作品摘要'),'')
     +question('q5-2',2,'上傳用的 100 字簡述','系統已經幫你寫好。你可以修改，但不能超過 100 字（標點、空白都算）。',
       '<textarea id="f-brief" data-field="brief" class="brief-box" maxlength="300" aria-label="100 字簡述" placeholder="把前面的步驟填完，這裡會自動產生。">'+esc(brief)+'</textarea>'
       +'<div class="brief-row"><span class="count big" data-count="brief" data-suggest="100"></span><span class="brief-actions">'+button('重新產生','regen-brief',{icon:'back'})+button('複製簡述','copy-brief',{icon:'list',cls:'btn primary'})+'</span></div>',
       genBrief(exampleDrafts[refIndex(d)]))
-    +question('q5-3',3,'參考資料與 AI 使用說明','有查網路、書或用 AI 幫忙，就寫在這裡。沒有可以不寫。',
+    +question('q5-2b',3,'段落改寫（選填）','系統組好的段落可以直接改寫，讓作品更像你自己寫的。改過的段落，報告會用你的版本。',
+      editBox(d,'context',sectionTitles[1])+editBox(d,'result',sectionTitles[3])+editBox(d,'reflect',sectionTitles[4]),'')
+    +question('q5-3',4,'參考資料與 AI 使用說明','有查網路、書或用 AI 幫忙，就寫在這裡。沒有可以不寫。',
       '<textarea id="f-refs" data-field="refs" maxlength="800" placeholder="例如：參考資料：課本、老師的講義、台南教育資訊網的開發板教學。AI：用 ChatGPT 查字型設定，內容是我自己寫的。">'+esc(d.refs)+'</textarea>','')
-    +question('q5-4',4,'上傳前最後檢查','每一項都做到了，就打勾。',
+    +question('q5-4',5,'上傳前最後檢查','每一項都做到了，就打勾。',
       '<ul class="checks">'+checkItems.map(([key,label])=>'<li><label><input type="checkbox" data-check="'+key+'"'+(d.checks[key]?' checked':'')+'><span>'+esc(label)+'</span></label></li>').join('')+'</ul>'
       +specTable(),'')
+    +pdfGuide(d)
     +'<div class="guide">'+icon('target')+'<div><strong>面試可能會問（先想好怎麼回答）</strong><p>三個學習歷程裡，哪一個最難？你怎麼確定問題真的解決了？小組作品中你負責哪一部分？如果再做一次，你會改哪裡？</p></div></div>'
-    +'<div class="finish-actions">'+button('預覽報告','preview',{icon:'export',cls:'btn primary'})+button('列印／存成 PDF','print',{icon:'download'})+button('下載文字稿','text',{icon:'download'})+'</div>'
+    +'<div class="finish-actions">'+button('預覽報告','preview',{icon:'export',cls:'btn primary'})+button('列印／存成 PDF','print',{icon:'download'})+button('下載 Word 檔','word',{icon:'download'})+button('下載文字稿','text',{icon:'download'})+'</div>'
+    +'<p class="small muted" style="margin-top:8px">學習歷程系統收 PDF；Word 檔適合給自己或老師再修改，改好後一樣要存成 PDF 再上傳。</p>'
     +'<div class="subnav">'+button('上一步','step',{key:4,icon:'back'})+button('看範例作品','cases',{icon:'book'})+'</div>';
+}
+function editBox(d,key,label){
+  const on = filled(d.edits[key]);
+  return '<div class="edit-block"><div class="edit-head"><span class="label">'+esc(label)+'</span><span class="tag'+(on?'':' plain-tag')+'">'+(on?'已改寫':'自動產生')+'</span></div>'
+    +'<textarea class="edit-box" data-edit="'+key+'" aria-label="'+esc(label)+'">'+esc(on?d.edits[key]:autoText(d,key))+'</textarea>'
+    +'<div class="edit-actions">'+button('恢復自動產生','reset-edit',{key,cls:'plain',icon:'back',disabled:!on})+'</div></div>';
+}
+function imageBytes(d){
+  return [...d.processes,...d.evidence].reduce((sum,item)=>sum+(item.image?Math.round(item.image.length*0.75):0),0);
+}
+function pdfEstimateMB(d){
+  return (imageBytes(d)*1.1+200*1024)/1048576;
+}
+function pdfGuide(d){
+  const mb = pdfEstimateMB(d);
+  const count = [...d.processes,...d.evidence].filter(item=>item.image).length;
+  return guide('預估 PDF 大小：約 '+mb.toFixed(1)+' MB（'+count+' 張照片）',mb>3.5?'可能超過學習歷程系統 4MB 的上限，請刪掉幾張照片，或換成比較小的照片。':'在 4MB 上限以內。存好 PDF 後，還是請在檔案總管或「檔案」App 確認一次大小。',mb>3.5?'close':'check');
 }
 function specTable(){
   return '<div class="table-scroll"><table class="matrix spec"><caption>學習歷程系統的上傳規定</caption><tbody>'+uploadSpecs.map(([name,rule])=>'<tr><th scope="row">'+esc(name)+'</th><td>'+esc(rule)+'</td></tr>').join('')+'</tbody></table></div>';
@@ -1692,8 +1887,10 @@ function updateCounters(){
       node.textContent = '已用 '+length+'／100 字'+(length>100?'，超過了，請刪短':'');
       node.classList.toggle('over',length>100);
     } else {
-      node.textContent = length ? length+' 字'+(length>limit?'，可以再短一點':'') : '';
-      node.classList.toggle('warn',length>limit);
+      const min = Number(node.dataset.min||0);
+      const short = length>0 && length<min;
+      node.textContent = short ? length+' 字，至少 '+min+' 字' : (length ? length+' 字'+(length>limit?'，可以再短一點':'') : '');
+      node.classList.toggle('warn',short || length>limit);
     }
   });
 }
@@ -1711,7 +1908,7 @@ function refreshLive(){
       const badge = card.querySelector('.proc-state');
       if(badge){
         badge.classList.toggle('ok',ok);
-        badge.innerHTML = ok ? icon('check')+'完成' : (processHasContent(p)?'還有空格':'還沒寫');
+        badge.innerHTML = ok ? icon('check')+'完成' : (processHasContent(p)?'還有空格或字數不夠':'還沒寫');
       }
     });
     const intro = app.querySelector('.proc-intro');
@@ -1731,7 +1928,7 @@ function renderCases(){
     +'<h3 class="block-title">常見錯誤，不要這樣做</h3><ul class="mistakes">'+mistakes.map(item=>'<li>'+icon('close')+'<span>'+esc(item)+'</span></li>').join('')+'</ul>'
     +'<h3 class="block-title">'+examples.length+' 份範例作品 <small>人物和數字都是虛構的</small></h3><div class="case-grid">'+examples.map(card).join('')+'</div>'
     +guide('範例看完，換你寫','回到「寫作工作台」，選一份你真的做過、作業和照片還留著的作品。每一步都會在黃色框顯示範例的寫法。')
-    +'<div class="source-links">'+link(sources.epoHandbook,'作伙學｜課程學習成果呈現指南 ↗')+link(sources.epoGuide,'作伙學｜如何撰寫一份理想的作品 ↗')+link(sources.techHandbook,'技高課程學習成果呈現建議 2023 ↗')+link(sources.techadmi,'招策會｜升學四技二專備審資料準備手冊 ↗')+'</div></section>';
+    +'<div class="source-links">'+link(sources.epoHandbook,'作伙學｜課程學習成果呈現指南 ↗')+link(sources.epoGuide,'作伙學｜如何撰寫一份理想的作品 ↗')+link(sources.techHandbook,'技高課程學習成果呈現建議 2023 ↗')+link(sources.techadmi,'招策會｜備審資料審查重點及準備指引 ↗')+'</div></section>';
 }
 function exampleDialog(index){
   const item = exampleDrafts[index];
@@ -1761,7 +1958,11 @@ function renderSubjects(){
     +'<p class="small muted" style="margin-bottom:10px">'+esc(dep.group)+'・'+esc(browse.dept)+(dep.note?'。'+esc(dep.note):'')+'</p>'
     +'<div class="browse-grid">'+column('b1')+column('b2')+'</div>'
     +'<p class="basis"><strong>資料依據：</strong>'+esc(school.basis)+'</p>'
-    +'<div class="source-links">'+link(school.link,school.full+' 115 學年度入學課程計畫書 ↗')+link(sources.curriculum,'國家教育研究院｜技術型高中群科課程綱要 ↗')+link(sources.techadmi,'招策會｜升學四技二專備審資料準備手冊 ↗')+'</div></section>';
+    +'<div class="source-links">'+link(school.link,school.full+' 115 學年度入學課程計畫書'+(school.planSize?'（PDF '+school.planSize+'）':'')+' ↗')+link(courseManual(dep.group),'國家教育研究院｜'+dep.group+'課程手冊 ↗')+link(sources.techadmi,'招策會｜備審資料審查重點及準備指引 ↗')+'</div></section>';
+}
+
+function courseManual(group){
+  return 'https://stv.naer.edu.tw/data/course_manual/B/'+encodeURIComponent(group+'課程手冊（111年7月更新）')+'.pdf';
 }
 
 /* ---------- 報告 ---------- */
@@ -1777,7 +1978,7 @@ function processReportHtml(d){
   }).join('');
 }
 function reportHtml(d){
-  const all = [genSummary(d),...[1,3,4].flatMap(index=>sectionParts(d,index)),...reportProcesses(d).flatMap(p=>processParas(d,p))].join('');
+  const all = [summaryText(d),...[1,3,4].flatMap(index=>sectionParts(d,index)),...reportProcesses(d).flatMap(p=>processParas(d,p))].join('');
   const evidence = d.evidence.filter(item=>filled(item.title)||filled(item.meaning)||item.image);
   const section = index=>{
     if(index===2) return '<section><h2>'+sectionTitles[2]+'</h2>'+processReportHtml(d)+'</section>';
@@ -1787,11 +1988,11 @@ function reportHtml(d){
   };
   return '<article class="report">'+(d.sample?'<div class="example-stamp">示範作品｜人物和數字都是虛構的</div>':'')
     +(hasGap(all)||!filled(d.title)?'<div class="example-stamp gap-stamp">草稿｜黃色標記的地方還沒填</div>':'')
-    +'<div class="report-kicker">'+esc(kindLabel(d)||'課程學習成果')+'｜'+esc(workTypes[d.workType]?.label ?? '作品')+'</div>'
+    +'<div class="report-kicker">'+esc(kindLabel(d)||'課程學習成果')+'｜'+esc(workTypes[d.workType]?.name ?? '作品')+'</div>'
     +'<p class="course-line">'+esc(courseHeading(d))+'</p>'
     +'<h1>'+(filled(d.title)?esc(d.title.trim()):'<mark class="gap">作品題目</mark>')+'</h1>'
     +'<p class="report-meta">'+esc(metaLine(d))+'</p>'
-    +'<section class="abstract"><h2>作品摘要</h2><p>'+rich(genSummary(d))+'</p></section>'
+    +'<section class="abstract"><h2>作品摘要</h2><p>'+rich(summaryText(d))+'</p></section>'
     +[1,2,3,4].map(section).join('')
     +(filled(d.refs)?'<section><h2>五、參考資料與 AI 使用說明</h2><p>'+esc(d.refs.trim())+'</p></section>':'')+'</article>';
 }
@@ -1799,11 +2000,11 @@ function reportText(d){
   const L = labels(d);
   const blocks = [
     ...(d.sample?['示範作品｜人物和數字都是虛構的']:[]),
-    (kindLabel(d)||'課程學習成果')+'｜'+(workTypes[d.workType]?.label ?? '作品'),
+    (kindLabel(d)||'課程學習成果')+'｜'+(workTypes[d.workType]?.name ?? '作品'),
     courseHeading(d),
     d.title.trim()||'〔作品題目〕',
     metaLine(d),
-    '【作品摘要】\n'+plain(genSummary(d)),
+    '【作品摘要】\n'+plain(summaryText(d)),
     sectionTitles[1]+'\n'+sectionParts(d,1).map(plain).join('\n'),
     sectionTitles[2]+'\n'+reportProcesses(d).map((p,index)=>plain(processTitle(p,index))+'\n'+processParas(d,p).map(plain).join('\n')+(p.image||filled(p.caption)?'\n（'+L.photo+(filled(p.caption)?'：'+clause(p.caption):'')+(p.image?'，圖片請看 PDF':'')+'）':'')).join('\n\n'),
     sectionTitles[3]+'\n'+sectionParts(d,3).map(plain).join('\n'),
@@ -1820,7 +2021,7 @@ function preview(){
   showDialog('成果報告預覽',
     '<p class="small muted">'+(warnings.length?'黃色的地方還沒填，可以先關掉視窗回去補。':'看起來都完成了！')
     +'存成 PDF：按「列印／存成 PDF」，在印表機選「另存為 PDF」，可以關掉頁首和頁尾。存好後確認檔案在 4MB 以內。</p>'
-    +'<div class="report-actions">'+button('列印／存成 PDF','print',{icon:'export',cls:'btn primary'})+button('下載文字稿','text',{icon:'download'})+'</div>'+reportHtml(d));
+    +'<div class="report-actions">'+button('列印／存成 PDF','print',{icon:'export',cls:'btn primary'})+button('下載 Word 檔','word',{icon:'download'})+button('下載文字稿','text',{icon:'download'})+'</div>'+reportHtml(d));
 }
 async function printReport(){
   const area = document.querySelector('#print-area');
@@ -1829,11 +2030,131 @@ async function printReport(){
   await Promise.allSettled(images.map(img=>img.decode()));
   const previous = document.title;
   document.title = (draft().sample?'示範作品-':'')+(draft().title.trim()||'課程學習成果');
-  window.addEventListener('afterprint',()=>{
-    document.title = previous;
-    area.replaceChildren();
-  },{once:true});
+  /* 列印內容留在畫面外，不在 afterprint 清掉：iPhone 的 Safari 可能先觸發 afterprint 才產生 PDF */
+  window.addEventListener('afterprint',()=>{ document.title = previous; },{once:true});
   window.print();
+}
+/* ---------- 匯出 Word（A4 .docx）：按下按鈕才從 CDN 載入 docx 套件 ---------- */
+const DOCX_SRC = [
+  'https://cdn.jsdelivr.net/npm/docx@9.8.1/dist/index.iife.js',
+  'https://unpkg.com/docx@9.8.1/dist/index.iife.js'
+];
+const DOCX_SRI = 'sha384-VG7nNHhMlezbK+XRucsDQymGisKRncnWqwFcAe+MAHxdR+d/6Brmvux2OlSb8je3';
+let docxLoading = null;
+function loadDocx(){
+  if(window.docx?.Packer) return Promise.resolve(window.docx);
+  docxLoading ??= new Promise((resolve,reject)=>{
+    const tryNext = index=>{
+      if(index>=DOCX_SRC.length){ docxLoading = null; reject(Error('docx')); return; }
+      const script = document.createElement('script');
+      script.src = DOCX_SRC[index];
+      script.integrity = DOCX_SRI;
+      script.crossOrigin = 'anonymous';
+      script.onload = ()=>window.docx?.Packer ? resolve(window.docx) : tryNext(index+1);
+      script.onerror = ()=>{ script.remove(); tryNext(index+1); };
+      document.head.append(script);
+    };
+    tryNext(0);
+  });
+  return docxLoading;
+}
+async function buildDocx(d){
+  const D = window.docx;
+  const FONT = {ascii:'Calibri',hAnsi:'Calibri',eastAsia:'Microsoft JhengHei',cs:'Calibri'};
+  const GREEN = '256746', MUTED = '56685D', LINE = 'D5E0D4';
+  const PAGE_W = 11906, MARGIN = 1134, CONTENT = PAGE_W - MARGIN*2;   /* A4，左右各 2 公分 */
+  const txt = (text,opts={}) => new D.TextRun({text,font:FONT,size:opts.size ?? 22,bold:opts.bold,color:opts.color,highlight:opts.highlight});
+  /* ⟦空格⟧ 在 Word 裡用黃色螢光標記 */
+  const runs = (text,opts={}) => String(text).split(/(⟦.*?⟧)/).filter(Boolean).map(part=>part.startsWith('⟦') ? txt('〔'+part.slice(1,-1)+'〕',{...opts,highlight:'yellow'}) : txt(part,opts));
+  const para = (text,opts={}) => new D.Paragraph({children:runs(text),spacing:{after:opts.after ?? 100,line:300}});
+  const labelled = text => {
+    const index = text.indexOf('：');
+    const children = index>0 && index<28 ? [...runs(text.slice(0,index+1),{bold:true,color:'1F4F37'}),...runs(text.slice(index+1))] : runs(text);
+    return new D.Paragraph({children,spacing:{after:80,line:300}});
+  };
+  const heading = text => new D.Paragraph({children:[txt(text,{size:26,bold:true,color:'1C3025'})],keepNext:true,spacing:{before:280,after:100},
+    border:{bottom:{style:D.BorderStyle.SINGLE,size:6,color:LINE,space:2}}});
+  const stamp = (text,fill,color) => new D.Paragraph({children:[txt(text,{size:20,color})],shading:{type:D.ShadingType.CLEAR,fill},spacing:{after:120}});
+  const imgSize = src => new Promise(res=>{ const im = new Image(); im.onload = ()=>res([im.naturalWidth,im.naturalHeight]); im.onerror = ()=>res([4,3]); im.src = src; });
+  const imageRun = async (src,maxW) => {
+    const [w,h] = await imgSize(src);
+    const width = Math.min(maxW,w), height = Math.round(width*h/w);
+    const bytes = Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));
+    return new D.ImageRun({type:src.startsWith('data:image/png')?'png':'jpg',data:bytes,transformation:{width,height}});
+  };
+  const side = {style:D.BorderStyle.SINGLE,size:4,color:LINE};
+  const cellBorders = {top:side,bottom:side,left:side,right:side};
+  const placeholder = text => new D.Paragraph({children:[txt(text,{size:18,color:MUTED})],shading:{type:D.ShadingType.CLEAR,fill:'EEF2EC'},spacing:{before:200,after:200}});
+  const all = [summaryText(d),...[1,3,4].flatMap(index=>sectionParts(d,index)),...reportProcesses(d).flatMap(p=>processParas(d,p))].join('');
+  const children = [];
+  if(d.sample) children.push(stamp('示範作品｜人物和數字都是虛構的','FFF0DC','80491D'));
+  if(hasGap(all) || !filled(d.title)) children.push(stamp('草稿｜黃色標記的地方還沒填','FFF7C2','6B5A00'));
+  children.push(new D.Paragraph({children:[txt((kindLabel(d)||'課程學習成果')+'｜'+(workTypes[d.workType]?.name ?? '作品'),{size:18,bold:true,color:GREEN})],spacing:{after:40}}));
+  children.push(new D.Paragraph({children:[txt(courseHeading(d),{size:24,bold:true,color:'1F4F37'})],spacing:{after:60}}));
+  children.push(new D.Paragraph({children:[txt(d.title.trim()||'〔作品題目〕',{size:36,bold:true,color:'1C3025'})],spacing:{after:100}}));
+  children.push(new D.Paragraph({children:[txt(metaLine(d),{size:19,color:MUTED})],spacing:{after:200}}));
+  const box = {shading:{type:D.ShadingType.CLEAR,fill:'F3F8F1'},border:{left:{style:D.BorderStyle.SINGLE,size:24,color:'3B8258',space:8}}};
+  children.push(new D.Paragraph({...box,children:[txt('作品摘要',{size:24,bold:true,color:'1C3025'})],keepNext:true,spacing:{after:0}}));
+  children.push(new D.Paragraph({...box,children:runs(summaryText(d)),spacing:{after:120,line:300}}));
+  children.push(heading(sectionTitles[1]));
+  sectionParts(d,1).forEach(text=>children.push(para(text)));
+  children.push(heading(sectionTitles[2]));
+  const L = labels(d);
+  const textW = 6100, imgW = CONTENT - textW;
+  for(const [index,p] of reportProcesses(d).entries()){
+    const textCell = [new D.Paragraph({children:runs(processTitle(p,index),{size:23,bold:true,color:'1F5539'}),keepNext:true,spacing:{after:80}}),...processParas(d,p).map(labelled)];
+    const caption = new D.Paragraph({children:[txt(L.photo+(filled(p.caption)?'：'+clause(p.caption):''),{size:18,color:MUTED})]});
+    const margins = {top:100,bottom:100,left:140,right:100};
+    const rowCells = [];
+    if(p.image || (d.sample && filled(p.caption))){
+      rowCells.push(new D.TableCell({width:{size:textW,type:D.WidthType.DXA},borders:cellBorders,margins,children:textCell}));
+      rowCells.push(new D.TableCell({width:{size:imgW,type:D.WidthType.DXA},borders:cellBorders,margins:{top:100,bottom:100,left:100,right:100},children:[
+        p.image ? new D.Paragraph({children:[await imageRun(p.image,Math.floor(imgW/15)-14)],spacing:{after:60}}) : placeholder('（示範：這裡放照片）'),caption]}));
+    } else {
+      rowCells.push(new D.TableCell({width:{size:CONTENT,type:D.WidthType.DXA},columnSpan:2,borders:cellBorders,margins,children:textCell}));
+    }
+    children.push(new D.Table({width:{size:CONTENT,type:D.WidthType.DXA},columnWidths:[textW,imgW],rows:[new D.TableRow({cantSplit:true,children:rowCells})]}));
+    children.push(new D.Paragraph({children:[],spacing:{after:80}}));
+  }
+  children.push(heading(sectionTitles[3]));
+  sectionParts(d,3).forEach(text=>children.push(para(text)));
+  for(const [order,item] of d.evidence.filter(e=>filled(e.title)||filled(e.meaning)||e.image).entries()){
+    if(item.image) children.push(new D.Paragraph({children:[await imageRun(item.image,420)],keepNext:true,spacing:{before:80,after:40}}));
+    else if(d.sample) children.push(placeholder('（示範：這裡放'+item.kind+'）'));
+    children.push(new D.Paragraph({children:[txt('佐證 '+(order+1)+(filled(item.title)?'｜'+item.title.trim():''),{size:19,bold:true}),txt((filled(item.meaning)?'：'+clause(item.meaning)+'。':'')+(filled(item.source)?'（'+clause(item.source)+'）':''),{size:19,color:MUTED})],spacing:{after:120}}));
+  }
+  children.push(heading(sectionTitles[4]));
+  sectionParts(d,4).forEach(text=>children.push(para(text)));
+  if(filled(d.refs)){
+    children.push(heading('五、參考資料與 AI 使用說明'));
+    d.refs.trim().split(/\n+/).forEach(line=>children.push(para(line)));
+  }
+  const doc = new D.Document({
+    creator:'課程學習成果小幫手',title:d.title.trim()||'課程學習成果',
+    styles:{default:{document:{run:{font:FONT,size:22}}}},
+    sections:[{properties:{page:{size:{width:PAGE_W,height:16838},margin:{top:1080,bottom:1080,left:MARGIN,right:MARGIN,header:560,footer:560}}},
+      headers:{default:new D.Header({children:[new D.Paragraph({alignment:D.AlignmentType.RIGHT,children:[txt(metaLine(d).split('｜').slice(0,2).join('｜'),{size:16,color:'8A9A8F'})]})]})},
+      footers:{default:new D.Footer({children:[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.TextRun({children:['第 ',D.PageNumber.CURRENT,' 頁，共 ',D.PageNumber.TOTAL_PAGES,' 頁'],font:FONT,size:16,color:'8A9A8F'})]})]})},
+      children}]
+  });
+  return D.Packer.toBlob(doc);
+}
+let wordBusy = false;
+async function exportWord(){
+  if(wordBusy) return;
+  wordBusy = true;
+  const d = draft();
+  notify('正在產生 Word 檔，第一次要下載工具，請稍等幾秒…');
+  try {
+    await loadDocx();
+    const blob = await buildDocx(d);
+    saveFile((d.sample?'示範作品-':'')+safeName(d.title)+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document',blob);
+    notify('已下載 Word 檔。改好後請存成 PDF 再上傳學習歷程系統。');
+  } catch {
+    notify('Word 檔產生失敗：請確認有連上網路，或改用「列印／存成 PDF」。');
+  } finally {
+    wordBusy = false;
+  }
 }
 async function copyBrief(){
   const text = briefValue(draft()).trim();
@@ -1915,6 +2236,7 @@ async function importBackup(file){
     state.drafts.push(...restored);
     state.active = restored[0].id;
     step = 0;
+    await syncImages();
     const saved = save(true);
     if(dialog.open) dialog.close();
     openView('workspace',true);
@@ -1940,18 +2262,19 @@ async function attachImage(input){
     img.src = url;
     await img.decode();
     const canvas = document.createElement('canvas');
-    const ratio = Math.min(1,1100/Math.max(img.width,img.height));
+    const ratio = Math.min(1,1000/Math.max(img.width,img.height));
     canvas.width = Math.max(1,Math.round(img.width*ratio));
     canvas.height = Math.max(1,Math.round(img.height*ratio));
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = 'white';
     ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.drawImage(img,0,0,canvas.width,canvas.height);
-    const data = imageData(canvas.toDataURL('image/jpeg',.78)) || imageData(canvas.toDataURL('image/jpeg',.55));
+    const data = imageData(canvas.toDataURL('image/jpeg',.72)) || imageData(canvas.toDataURL('image/jpeg',.5));
     if(!data) throw Error('圖片縮小後還是太大，請換一張較小的圖片。');
     if(!state.drafts.includes(original)) return;
     target.image = data;
     original.updated = Date.now();
+    await syncImages();
     const saved = save(false);
     if(view==='workspace' && draft()===original && (step===2 || step===3)) renderWorkspace();
     notify(saved?'圖片已放上。':'圖片已放在此頁，但儲存空間不足，請先備份。');
@@ -2073,6 +2396,17 @@ function updateField(node){
   if(node.dataset.check){
     d.checks[node.dataset.check] = node.checked;
     save(true);
+  }
+  if(node.dataset.edit && EDIT_FIELDS.includes(node.dataset.edit)){
+    const key = node.dataset.edit;
+    d.edits[key] = node.value.trim()===autoText(d,key).trim() ? '' : node.value;
+    save(true);
+    const block = node.closest('.edit-block');
+    const on = filled(d.edits[key]);
+    const tag = block?.querySelector('.tag');
+    if(tag){ tag.textContent = on?'已改寫':'自動產生'; tag.classList.toggle('plain-tag',!on); }
+    const reset = block?.querySelector('[data-action="reset-edit"]');
+    if(reset) reset.disabled = !on;
   }
 }
 
@@ -2196,8 +2530,18 @@ const actions = {
     notify('已重新產生簡述。');
   },
   'copy-brief':copyBrief,
+  'reset-edit':node=>{
+    const key = node.dataset.key;
+    if(!EDIT_FIELDS.includes(key)) return;
+    draft().edits[key] = '';
+    save(true);
+    renderWorkspace();
+    document.querySelector('[data-edit="'+key+'"]')?.focus({preventScroll:true});
+    notify('已恢復成自動產生的段落。');
+  },
   preview,
   print:printReport,
+  word:exportWord,
   text:()=>saveFile((draft().sample?'示範作品-':'')+safeName(draft().title)+'.txt','text/plain;charset=utf-8','﻿'+reportText(draft())),
   storage:backupDialog,
   backup:()=>saveFile('課程學習成果草稿備份-'+(FIXED?schools[FIXED].name:'B1B2')+'.json','application/json;charset=utf-8',JSON.stringify({app:'b1b2',version:1,drafts:state.drafts},null,2)),
@@ -2264,8 +2608,24 @@ window.addEventListener('hashchange',()=>{
   const page = routeFromHash();
   if(page!==view) openView(page,true);
 });
+/* LINE、Facebook、IG 的內建瀏覽器常常存不住草稿，也不能存 PDF */
+(function inAppNotice(){
+  if(!/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger|KAKAOTALK/i.test(navigator.userAgent)) return;
+  const bar = document.createElement('div');
+  bar.className = 'inapp-banner';
+  bar.setAttribute('role','note');
+  let action = '請點右上角「⋯」，選「用瀏覽器開啟」。';
+  if(/\bLine\//i.test(navigator.userAgent)){
+    const url = new URL(location.href);
+    url.searchParams.set('openExternalBrowser','1');
+    action = '<a href="'+esc(url.href)+'">改用手機瀏覽器開啟</a>';
+  }
+  bar.innerHTML = icon('bulb')+'<p><strong>你正在用 App 內建的瀏覽器。</strong>草稿可能存不住，也可能沒辦法存成 PDF。'+action+'</p>';
+  document.body.prepend(bar);
+})();
 view = routeFromHash();
 render();
+initImages();
 </script>
 </body>
 </html>

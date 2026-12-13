@@ -370,7 +370,7 @@ mark.gap{background:#fff0b3;color:#755600;border-radius:4px;padding:0 4px;font-s
   workTypes:'https://collego.edu.tw/Media/Article/254',
   current:'https://www.cac.edu.tw/apply116/system/ColQry_116ApplyxForStudent_F75reOza/html/116_060012.htm?v=1.0',
   guide:'https://winner.ntus.edu.tw/wp-content/uploads/2026/02/115%E8%87%BA%E9%AB%94%E5%A4%A7%E6%BA%96%E5%82%99%E6%8C%87%E5%BC%95_01%E9%AB%94%E8%82%B2%E5%AD%B8%E7%B3%BB%E4%B8%80%E8%88%AC%E7%B5%84-scaled.png',
-  school:'https://www.ttvs.ntct.edu.tw/ischool/wr/file/1/2855/fb89c41333ed0249b61385315d2db338.pdf#page=10',
+  school:'https://www.ttvs.ntct.edu.tw/ischool/rfile/8894f4b905d46260df8827550512c285#page=13',
   cac:'https://www.cac.edu.tw/apply116/query.php',
   general:'https://dweb.cjcu.edu.tw/ShepherdFiles/B2900/Article/20261111103529172.pdf#page=21'
 };
@@ -388,7 +388,7 @@ const courses = {
   '國語文':'挑一篇你寫過的作文、心得或報告，寫你怎麼找資料、怎麼修改。',
   '英語文':'挑一個英文課任務，例如用英文介紹一項運動，或寫比賽心得。',
   '英文閱讀與寫作':'挑一個閱讀或寫作任務，例如把英文運動規則改寫成新手看得懂的說明。',
-  '數學':'用課堂學到的圖表或計算，整理一份你自己的運動紀錄。',
+  '數學A':'用課堂學到的圖表或計算，整理一份你自己的運動紀錄。',
   '數學B':'用平均數、圖表等方法，整理你自己的訓練或比賽數據。',
   '其他已修課程':'選一份你真的做過、而且作業還留著的作品。'
 };
@@ -764,7 +764,9 @@ function cleanEvidence(data){
   };
 }
 function cleanDraft(data){
-  const item = plainObject(data) ? data : {};
+  const input = plainObject(data) ? data : {};
+  /* 115 學年度課程計畫書只有「數學A／數學B」，舊草稿的「數學」改成「數學A」 */
+  const item = input.course==='數學' ? {...input,course:'數學A'} : input;
   const result = Object.fromEntries(textFields.map(key => [key,cleanText(item[key])]));
   for(const key of singleFields){
     result[key] = choiceSets[key].some(([value])=>value===item[key]) ? item[key] : '';
@@ -788,7 +790,8 @@ function cleanDraft(data){
   return result;
 }
 function migrateV1(item){
-  const old = plainObject(item) ? item : {};
+  const raw = plainObject(item) ? item : {};
+  const old = raw.course==='數學' ? {...raw,course:'數學A'} : raw;
   const known = Object.hasOwn(courses,old.course);
   const labels = [['scene','當時發生了什麼'],['question','我想弄懂什麼'],['turning','改變做法的轉折'],['concept','課堂概念'],['method','我怎麼做'],['result','結果'],['reflection','限制與下一步']];
   const legacy = labels.filter(([key])=>filled(old[key])).map(([key,label])=>'【'+label+'】'+String(old[key]).trim()).join('\n');
@@ -1207,7 +1210,7 @@ function renderCases(){
     +'<h3 class="block-title">常見錯誤，不要這樣做</h3><ul class="mistakes">'+mistakes.map(item=>'<li>'+icon('close')+'<span>'+esc(item)+'</span></li>').join('')+'</ul>'
     +'<h3 class="block-title">6 份範例作品 <small>人物和數字都是虛構的</small></h3><div class="case-grid">'+examples.map(card).join('')+'</div>'
     +guide('範例看完，換你寫','回到「寫作工作台」，選一份你真的做過、作業還留著的作品。每一步都會在黃色框顯示範例的寫法。')
-    +'<div class="source-links">'+link(sources.epoSummary,'作伙學｜作品摘要與脈絡怎麼寫 ↗')+link(sources.epoGuide,'作伙學｜如何撰寫一份理想的作品 ↗')+link(sources.workTypes,'ColleGo!｜六大作品類型的呈現建議 ↗')+link(sources.school,'草屯商工課程地圖 ↗')+'</div></section>';
+    +'<div class="source-links">'+link(sources.epoSummary,'作伙學｜作品摘要與脈絡怎麼寫 ↗')+link(sources.epoGuide,'作伙學｜如何撰寫一份理想的作品 ↗')+link(sources.workTypes,'ColleGo!｜六大作品類型的呈現建議 ↗')+link(sources.school,'草屯商工 115 學年度課程計畫書（普通型）↗')+'</div></section>';
 }
 function exampleDialog(index){
   const item = exampleDrafts[index];
